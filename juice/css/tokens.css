@@ -1,0 +1,83 @@
+/* Juice tokens. One flavor = one hue pair (--h, --h2) and one chroma (--c). Every role below derives from them.
+   Mode: html[data-theme="light|dark"]. Flavor: html[data-flavor="..."]. Warm hues only: red, orange, yellow, green. Never blue or purple. */
+
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('../../fonts/Poppins-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('../../fonts/Poppins-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('../../fonts/Poppins-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('../../fonts/Poppins-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: swap; src: url('../../fonts/JetBrainsMono.ttf') format('truetype'); }
+
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --mx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --my { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+
+/* Flavors: hue, companion hue (highlight), chroma */
+:root, [data-flavor="tangerine"] { --h: 52; --h2: 92; --c: .2; }
+[data-flavor="mango"]      { --h: 86; --h2: 62; --c: .18; }
+[data-flavor="lime"]       { --h: 128; --h2: 100; --c: .21; }
+[data-flavor="strawberry"] { --h: 24; --h2: 56; --c: .22; }
+[data-flavor="watermelon"] { --h: 8; --h2: 145; --c: .2; }
+[data-flavor="peach"]      { --h: 46; --h2: 18; --c: .12; }
+
+:root {
+  --font: 'Poppins', system-ui, sans-serif; --serif: 'Instrument Serif', 'Playfair Display', Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Fruit ramp, derived from the flavor */
+  --fruit-50: oklch(.97 calc(var(--c) * .22) var(--h2));
+  --fruit-100: oklch(.93 calc(var(--c) * .45) var(--h2));
+  --fruit-200: oklch(.87 calc(var(--c) * .75) var(--h2));
+  --fruit-300: oklch(.8 calc(var(--c) * .95) calc(var(--h) + 6));
+  --fruit: oklch(.74 var(--c) var(--h));
+  --fruit-500: oklch(.66 var(--c) calc(var(--h) - 4));
+  --fruit-600: oklch(.55 var(--c) calc(var(--h) - 8));
+  --fruit-700: oklch(.44 calc(var(--c) * .85) calc(var(--h) - 10));
+  --fruit-800: oklch(.32 calc(var(--c) * .6) calc(var(--h) - 10));
+  --fruit-900: oklch(.22 calc(var(--c) * .4) calc(var(--h) - 10));
+  --on-fruit: oklch(.2 .04 var(--h));
+  --leaf: oklch(.7 .19 142); --leaf-deep: oklch(.46 .13 150);
+  --berry: oklch(.62 .23 25); --sun: oklch(.88 .17 95);
+
+  /* Metals: banded gradients, the way polished foil reads. */
+  --metal: linear-gradient(118deg, var(--fruit-50) 0%, var(--fruit-300) 16%, var(--fruit-600) 34%, var(--fruit-100) 50%, var(--fruit) 68%, var(--fruit-700) 86%, var(--fruit-200) 100%);
+  --metal-soft: linear-gradient(135deg, var(--fruit-100), var(--fruit-300) 40%, var(--fruit-200) 62%, var(--fruit-500));
+  --chrome: linear-gradient(118deg, oklch(.98 0 0) 0%, oklch(.72 .005 var(--h)) 22%, oklch(.96 0 0) 44%, oklch(.56 .01 var(--h)) 70%, oklch(.9 0 0) 100%);
+  --steel: linear-gradient(125deg, oklch(.42 .01 var(--h)) 0%, oklch(.2 .008 var(--h)) 38%, oklch(.46 .012 var(--h)) 56%, oklch(.17 .006 var(--h)) 100%);
+  --gloss: linear-gradient(180deg, oklch(1 0 0 / .62) 0%, oklch(1 0 0 / .14) 46%, oklch(1 0 0 / 0) 52%);
+
+  /* Shape, space, type */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px; --r-2xl: 36px; --r-3xl: 48px; --r-pill: 60px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 112px;
+  --shell: 1240px; --gutter: clamp(16px, 4vw, 40px);
+
+  /* Motion */
+  --std: cubic-bezier(.2, 0, 0, 1); --emph: cubic-bezier(.05, .7, .1, 1);
+  --spring: linear(0, .22 4%, .62 9%, .96 15%, 1.1 20%, 1.13 24%, 1.08 30%, 1.02 38%, .99 46%, 1 60%, 1);
+  --spring-soft: linear(0, .12 3%, .4 8%, .78 15%, 1.04 22%, 1.1 28%, 1.06 36%, 1.01 48%, .99 62%, 1);
+  --t-fast: .18s; --t: .45s; --t-slow: .9s;
+}
+
+/* Light: sun-washed cream */
+html[data-theme="light"], html:not([data-theme]) {
+  color-scheme: light;
+  --bg: oklch(.972 .018 var(--h2)); --bg-2: oklch(.94 .04 var(--h2));
+  --s1: oklch(.995 .006 var(--h2)); --s2: oklch(.965 .022 var(--h2)); --s3: oklch(.935 .035 var(--h2));
+  --ink: oklch(.2 .035 var(--h)); --ink-2: oklch(.42 .04 var(--h)); --ink-3: oklch(.58 .035 var(--h));
+  --line: oklch(.2 .04 var(--h) / .1); --line-2: oklch(.2 .04 var(--h) / .18);
+  --glass: oklch(1 0 0 / .56); --glass-2: oklch(1 0 0 / .78); --glass-line: oklch(1 0 0 / .9);
+  --inv: oklch(.18 .02 var(--h)); --on-inv: oklch(.98 .01 var(--h2));
+  --blob-a: .55; --grain: .05; --accent-text: var(--fruit-700);
+  --rim: linear-gradient(150deg, oklch(1 0 0 / .95), oklch(1 0 0 / .3) 30%, var(--fruit-300) 62%, oklch(1 0 0 / .8));
+  --orb-shade: .12;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(.15 .018 var(--h)); --bg-2: oklch(.19 .03 var(--h));
+  --s1: oklch(.2 .022 var(--h)); --s2: oklch(.245 .03 var(--h)); --s3: oklch(.29 .036 var(--h));
+  --ink: oklch(.97 .012 var(--h2)); --ink-2: oklch(.78 .04 var(--h2)); --ink-3: oklch(.6 .035 var(--h));
+  --line: oklch(1 0 0 / .1); --line-2: oklch(1 0 0 / .18);
+  --glass: oklch(1 0 0 / .07); --glass-2: oklch(1 0 0 / .12); --glass-line: oklch(1 0 0 / .22);
+  --inv: oklch(.97 .012 var(--h2)); --on-inv: oklch(.16 .02 var(--h));
+  --blob-a: .42; --grain: .09; --accent-text: var(--fruit-300);
+  --rim: linear-gradient(150deg, oklch(1 0 0 / .6), oklch(1 0 0 / .08) 32%, var(--fruit-600) 64%, oklch(1 0 0 / .45));
+  --orb-shade: .3;
+}
