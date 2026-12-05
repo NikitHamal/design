@@ -16,7 +16,7 @@
 [data-flavor="mango"]      { --h: 86; --h2: 62; --c: .18; }
 [data-flavor="lime"]       { --h: 128; --h2: 100; --c: .21; }
 [data-flavor="strawberry"] { --h: 24; --h2: 56; --c: .22; }
-[data-flavor="watermelon"] { --h: 8; --h2: 145; --c: .2; }
+[data-flavor="watermelon"] { --h: 16; --h2: 140; --c: .2; }
 [data-flavor="peach"]      { --h: 46; --h2: 18; --c: .12; }
 
 :root, [data-flavor] {

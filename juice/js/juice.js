@@ -91,7 +91,7 @@ document.addEventListener('click', (e) => {
   else if ((el = t.closest('[data-toggle]'))) el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
   else if ((el = t.closest('.switch'))) el.setAttribute('aria-checked', String(el.getAttribute('aria-checked') !== 'true'));
   else if ((el = t.closest('[data-toast]'))) toast(el.dataset.toast);
-  else if ((el = t.closest('[data-copy]'))) { navigator.clipboard?.writeText(el.dataset.copy).catch(() => {}); toast('Copied ' + el.dataset.copy); }
+  else if ((el = t.closest('[data-copy]'))) { navigator.clipboard?.writeText(el.dataset.copy).catch(() => {}); toast('Copied ' + (el.dataset.copyLabel || el.dataset.copy)); }
   else if ((el = t.closest('.dock button'))) { $$('button', el.parentElement).forEach((b) => b.toggleAttribute('aria-current', b === el)); if (el.hasAttribute('aria-current')) el.setAttribute('aria-current', 'page'); }
 });
 

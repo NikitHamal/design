@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/ui.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/extra.css">
 </head>
 <body>
   <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -21,7 +22,7 @@
   <header class="nav glass rim" id="top">
     <a class="btn icon ghost sm" href="../index.html" aria-label="Back to NDS"><span class="ic">arrow_back</span></a>
     <a class="brand" href="#top"><span class="orb metal flat" style="--s:28px"></span>Juice</a>
-    <nav class="links" aria-label="Sections"><a href="#flavors">Flavors</a><a href="#surfaces">Surfaces</a><a href="#kit">Kit</a><a href="#screens">Screens</a><a href="#tokens">Tokens</a></nav>
+    <nav class="links" aria-label="Sections"><a href="#flavors">Flavors</a><a href="#surfaces">Surfaces</a><a href="#lab">Lab</a><a href="#kit">Kit</a><a href="#screens">Screens</a><a href="#tokens">Tokens</a></nav>
     <span class="grow"></span>
     <div class="select" data-select="flavor">
       <button class="trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Flavor"><span class="orb flat" style="--s:24px" data-flavor-orb></span><span class="name" data-label></span><span class="ic chev">expand_more</span></button>
@@ -85,6 +86,25 @@
           <button class="tile glassy" data-copy=".glass" data-reveal><span class="panel glass rim"></span><span class="tag"><b>Glass</b><span>.glass</span></span></button>
           <button class="tile mesh" data-copy="mesh" data-reveal style="--i:1"><span class="tag"><b>Mesh</b><span>fruit mix</span></span></button>
           <button class="tile ripple" data-copy="ripple" data-reveal style="--i:2"><span class="tag"><b>Ripple</b><span>rings</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="lab">
+      <div class="shell">
+        <div class="sec-head" data-reveal><h2 class="h2">Gradient <span class="serif metal-text">lab</span></h2></div>
+        <div class="lab" data-reveal>
+          <div class="lab-view rim" id="lab-view"><div class="lab-sample"><span class="lab-word">Juice</span><button class="btn lg lab-btn">Press</button></div></div>
+          <div class="lab-ctl rim" id="lab-ctl">
+            <div class="seg" data-seg role="tablist" id="lab-type"><i class="ind"></i><button role="tab" aria-selected="true" data-type="foil">Foil</button><button role="tab" aria-selected="false" data-type="chrome">Chrome</button><button role="tab" aria-selected="false" data-type="mesh">Mesh</button><button role="tab" aria-selected="false" data-type="conic">Conic</button></div>
+            <div class="stack" style="--gap:0"><div class="line-row" style="min-height:30px"><span class="t-label">Hue</span><b class="t-mono" data-out>52</b></div><input class="slider" id="lab-h" type="range" min="6" max="150" value="52" aria-label="Hue"></div>
+            <div class="stack" style="--gap:0"><div class="line-row" style="min-height:30px"><span class="t-label">Bands</span><b class="t-mono" data-out>5</b></div><input class="slider" id="lab-n" type="range" min="2" max="8" value="5" aria-label="Bands"></div>
+            <div class="stack" style="--gap:0"><div class="line-row" style="min-height:30px"><span class="t-label">Angle</span><b class="t-mono" data-out>118</b></div><input class="slider" id="lab-a" type="range" min="0" max="360" value="118" aria-label="Angle"></div>
+            <div class="stack" style="--gap:0"><div class="line-row" style="min-height:30px"><span class="t-label">Chroma</span><b class="t-mono" data-out>20</b></div><input class="slider" id="lab-c" type="range" min="4" max="26" value="20" aria-label="Chroma"></div>
+            <div class="line-row"><span class="t-label">Gloss</span><button class="switch" id="lab-gloss" role="switch" aria-checked="true" aria-label="Gloss"></button></div>
+            <pre class="lab-code" id="lab-code"></pre>
+            <button class="btn gel rim" id="lab-copy" data-copy="" data-copy-label="CSS"><span class="ic">content_copy</span>Copy CSS</button>
+          </div>
         </div>
       </div>
     </section>
@@ -193,6 +213,51 @@
             <div class="note err"><span class="ic">error</span>Out of fruit</div>
           </div>
         </div>
+        <div class="kit2">
+          <div class="card rim" style="grid-column:span 4" data-reveal>
+            <span class="cell-title">Menu, dialog, tooltip</span>
+            <div class="row wrap">
+              <div class="pop" data-pop>
+                <button class="btn glass rim" aria-haspopup="menu" aria-expanded="false">Actions<span class="ic">expand_more</span></button>
+                <div class="listbox" role="menu">
+                  <button class="opt" role="menuitem" data-toast="Renamed"><span class="ic">edit</span><span class="lab">Rename</span><span class="meta">R</span></button>
+                  <button class="opt" role="menuitem" data-toast="Duplicated"><span class="ic">content_copy</span><span class="lab">Duplicate</span><span class="meta">D</span></button>
+                  <button class="opt" role="menuitem" data-toast="Link copied"><span class="ic">link</span><span class="lab">Copy link</span></button>
+                  <button class="opt danger sep" role="menuitem" data-toast="Deleted"><span class="ic">delete</span><span class="lab">Delete</span></button>
+                </div>
+              </div>
+              <button class="btn gel rim" data-dialog-open="dlg">Dialog</button>
+            </div>
+            <div class="row" style="gap:10px"><button class="btn icon soft" data-tip="Favorite" aria-label="Favorite"><span class="ic">favorite</span></button><button class="btn icon soft" data-tip="Share" aria-label="Share"><span class="ic">ios_share</span></button><button class="btn icon soft" data-tip="Archive" aria-label="Archive"><span class="ic">inventory_2</span></button></div>
+          </div>
+          <div class="card rim" style="grid-column:span 4;--i:1" data-reveal>
+            <span class="cell-title">Accordion</span>
+            <div class="acc">
+              <details open><summary>Cold pressed<span class="ic">expand_more</span></summary><p>Slow, no heat. Colour stays loud and the shapes stay round.</p></details>
+              <details><summary>Foil and chrome<span class="ic">expand_more</span></summary><p>Banded gradients with a hard horizon, never a flat two stop fade.</p></details>
+              <details><summary>Springs<span class="ic">expand_more</span></summary><p>Every press overshoots a little and settles. Reduced motion skips it.</p></details>
+            </div>
+          </div>
+          <div class="card rim" style="grid-column:span 4" data-reveal>
+            <span class="cell-title">Loading</span>
+            <div class="row" style="gap:20px"><div class="pulse-ring"><span class="orb flat"></span></div><div class="grow stack" style="--gap:10px"><div class="skel" style="width:80%"></div><div class="skel" style="width:56%"></div><div class="skel" style="width:68%"></div></div></div>
+            <div class="bar"><i style="--v:46%"></i></div>
+          </div>
+          <div class="card rim" style="grid-column:span 8" data-reveal>
+            <span class="cell-title">Table</span>
+            <div class="tbl">
+              <div class="tr th"><span>Blend</span><span>Status</span><span>Usage</span></div>
+              <div class="tr"><span class="nm"><span class="orb berry flat"></span>Strawberry</span><span><span class="badge fruit">Live batch</span></span><div class="bar"><i style="--v:82%"></i></div></div>
+              <div class="tr"><span class="nm"><span class="orb sun flat"></span>Mango</span><span><span class="badge">Draft</span></span><div class="bar"><i style="--v:38%"></i></div></div>
+              <div class="tr"><span class="nm"><span class="orb leaf flat"></span>Lime</span><span><span class="badge fruit">Live batch</span></span><div class="bar"><i style="--v:64%"></i></div></div>
+            </div>
+          </div>
+          <div class="card rim" style="grid-column:span 4" data-reveal>
+            <span class="cell-title">Stepper</span>
+            <div class="steps"><div class="st-i done"><span class="dotn"><span class="ic s">check</span></span>Pick</div><div class="st-i done"><span class="dotn"><span class="ic s">check</span></span>Press</div><div class="st-i now"><span class="dotn">3</span>Pour</div><div class="st-i"><span class="dotn">4</span>Sip</div></div>
+            <div class="seg" data-seg role="tablist"><i class="ind"></i><button role="tab" aria-selected="true">Small</button><button role="tab" aria-selected="false">Medium</button><button role="tab" aria-selected="false">Large</button></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -295,7 +360,9 @@ background: var(--metal);  color: var(--ink);  border-radius: var(--r-xl);</pre>
       </div>
     </section>
   </main>
+  <div class="scrim" id="dlg" role="dialog" aria-modal="true" aria-label="Discard blend"><div class="dialog glass rim"><span class="orb berry"></span><h3 class="h3">Discard this blend?</h3><p class="t-body">Three hours of pressing goes with it.</p><div class="row wrap" style="justify-content:flex-end"><button class="btn line" data-dialog-close>Keep</button><button class="btn ink" data-dialog-close data-toast="Discarded">Discard</button></div></div></div>
   <script type="module" src="js/fruit.js"></script>
   <script type="module" src="js/juice.js"></script>
+  <script type="module" src="js/extra.js"></script>
 </body>
 </html>
