@@ -14,6 +14,7 @@ Live: https://nikithamal.github.io/design/
 | `js/nds.js` | Theme, avatars, dialogs, menus, toasts, segmented indicator. No dependencies. |
 | `foundations.html` `components.html` | Live reference. |
 | `templates/` | Landing, dashboard, agent chat, settings and sign in. |
+| `juice/` | Juice, the fruit-and-foil sibling: flavors, chrome type, SVG fruit, gradient lab, glass kit. Agent contract in `juice/JUICE.md`. |
 | `oro/` | The Oro web replica as imported, and `oro/system.html`, its spec rendered with Oro's own CSS. |
 | `ai/DESIGN.md` | The agent contract. Paste it into any coding agent. |
 | `ai/RUBRIC.md` | Review rubric and the patterns that make a page look machine-made. |

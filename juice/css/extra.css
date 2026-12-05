@@ -4,9 +4,9 @@
 html[data-theme="light"] { --blob-a: .8; --sweep-a: .55; }
 html[data-theme="dark"] { --blob-a: .55; --sweep-a: .3; }
 .aura i { filter: blur(70px); }
-.kit > .card { border: 0; -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7);
+.kit > .card, .kit2 > .card { border: 0; -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7);
   background: linear-gradient(155deg, color-mix(in oklch, var(--s1) 74%, transparent), color-mix(in oklch, var(--fruit) 10%, transparent)); --rim: linear-gradient(155deg, var(--glass-line), oklch(1 0 0 / .05) 38%, var(--fruit-300) 78%, oklch(1 0 0 / .5)); --rw: 1.2px; }
-html[data-theme="dark"] .kit > .card { background: linear-gradient(155deg, color-mix(in oklch, var(--s1) 70%, transparent), color-mix(in oklch, var(--fruit) 14%, transparent)); --rim: linear-gradient(155deg, oklch(1 0 0 / .3), oklch(1 0 0 / .04) 38%, var(--fruit-700) 78%, oklch(1 0 0 / .18)); }
+html[data-theme="dark"] .kit > .card, html[data-theme="dark"] .kit2 > .card { background: linear-gradient(155deg, color-mix(in oklch, var(--s1) 70%, transparent), color-mix(in oklch, var(--fruit) 14%, transparent)); --rim: linear-gradient(155deg, oklch(1 0 0 / .3), oklch(1 0 0 / .04) 38%, var(--fruit-700) 78%, oklch(1 0 0 / .18)); }
 .kit > .card.fruit-panel { background: var(--metal-soft); color: var(--on-fruit); }
 .kit > .card.fruit-panel .cell-title { color: color-mix(in oklch, var(--on-fruit) 70%, transparent); }
 section.block#kit::before, section.block#lab::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--fruit) 12%, transparent) 40%, transparent); }
@@ -91,3 +91,6 @@ section.block#kit::before, section.block#lab::before { content: ''; position: ab
 .proj .ic.more { font-size: 20px; }
 .proj { background-size: 100% 100%; }
 .radii > div { background: var(--metal-soft); color: var(--on-fruit); }
+.spin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid color-mix(in oklch, var(--on-fruit) 28%, transparent); border-top-color: var(--on-fruit); animation: spin .8s linear infinite; }
+html[data-theme="light"] .kit > .card, html[data-theme="light"] .kit2 > .card { background: linear-gradient(155deg, color-mix(in oklch, var(--s1) 58%, transparent), color-mix(in oklch, var(--fruit) 14%, transparent)); }
+html[data-theme="light"] .aura i:nth-child(2) { background: var(--fruit-200); }
