@@ -17,6 +17,7 @@
     .layout { display: grid; grid-template-columns: 200px 1fr; gap: var(--sp-8); align-items: start; }
     .toc { position: sticky; top: calc(var(--topbar-h) + var(--sp-4)); display: flex; flex-direction: column; gap: 2px; }
     .toc a { padding: 8px 14px; border-radius: var(--r-xl); font: 500 14px/20px var(--font); color: var(--on-surface-variant); transition: background-color .2s, color .2s; } .toc a:hover { background: var(--sc-low); color: var(--on-surface); }
+    .layout > div { min-width: 0; }
     section.c { padding-block: var(--sp-6) var(--sp-8); scroll-margin-top: var(--topbar-h); }
     section.c > h2 { font: 600 28px/36px var(--font); letter-spacing: -.02em; margin-bottom: var(--sp-4); }
     .demo { background: var(--sc-lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-3xl); padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-5); }
@@ -25,7 +26,7 @@
     .demo .wide { max-width: 420px; width: 100%; }
     .phone { width: 340px; max-width: 100%; height: 560px; border-radius: var(--r-5xl); border: 1px solid var(--outline-variant); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; position: relative; }
     .phone .topbar, .phone .bottom-nav { position: static; }
-    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } .demo { padding: var(--sp-4); } }
+    @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } .demo { padding: var(--sp-4); } }
   </style>
 </head>
 <body data-page="components">

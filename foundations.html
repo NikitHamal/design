@@ -17,6 +17,7 @@
     .layout { display: grid; grid-template-columns: 220px 1fr; gap: var(--sp-8); align-items: start; }
     .toc { position: sticky; top: calc(var(--topbar-h) + var(--sp-4)); display: flex; flex-direction: column; gap: 2px; }
     .toc a { padding: 8px 14px; border-radius: var(--r-xl); font: 500 14px/20px var(--font); color: var(--on-surface-variant); transition: background-color .2s, color .2s; } .toc a:hover { background: var(--sc-low); color: var(--on-surface); }
+    .layout > div { min-width: 0; }
     section.f { padding-block: var(--sp-8); border-top: 1px solid var(--outline-variant); scroll-margin-top: var(--topbar-h); } section.f:first-of-type { border-top: 0; padding-top: 0; }
     section.f > h2 { font: 600 28px/36px var(--font); letter-spacing: -.02em; margin-bottom: var(--sp-6); }
     h3.sub { font: 600 14px/20px var(--font); color: var(--on-surface-variant); margin: var(--sp-6) 0 var(--sp-3); }
@@ -31,7 +32,7 @@
     .springs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4); } .track { height: 56px; border-radius: var(--r-xl); background: var(--sc-low); position: relative; padding: 8px; } .ball { width: 40px; height: 40px; background: var(--primary); border-radius: 50%; position: absolute; left: 8px; top: 8px; }
     .track.go .ball { transform: translateX(calc(var(--w) - 56px)); }
     .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: var(--sp-2); } .icons button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--sp-3) 4px; border-radius: var(--r-lg); font: 400 11px/14px var(--font); color: var(--on-surface-variant); transition: background-color .2s, border-radius var(--t-spring) var(--spring); } .icons button:hover { background: var(--sc-high); border-radius: var(--r-2xl); } .icons .ic { font-size: 28px; color: var(--on-surface); }
-    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } .type-row { grid-template-columns: 1fr; gap: 4px; } }
+    @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } .type-row { grid-template-columns: 1fr; gap: 4px; } }
   </style>
 </head>
 <body data-page="foundations">
