@@ -1,0 +1,59 @@
+/* Juice hero: chrome wordmark, fruit in front and behind, a glossy dome rising from the bottom, metallic canvas. */
+
+/* Canvas: a slow metallic sweep under the colour blobs */
+.aura::before { content: ''; position: absolute; left: 50%; top: 42%; width: 150vmax; height: 150vmax; translate: -50% -50%; border-radius: 50%; filter: blur(70px); opacity: var(--sweep-a, .3); will-change: transform;
+  background: conic-gradient(from var(--spin), var(--fruit-200), var(--fruit-700) 12%, var(--fruit-100) 24%, var(--fruit-500) 38%, var(--leaf) 50%, var(--fruit-300) 62%, var(--berry) 76%, var(--fruit-100) 88%, var(--fruit-200)); animation: spin-a 80s linear infinite; }
+.aura::after { content: ''; position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: var(--foil-a, .5);
+  background: linear-gradient(115deg, transparent 18%, oklch(1 0 0 / .5) 27%, transparent 36%, oklch(1 0 0 / .26) 58%, transparent 68%, oklch(1 0 0 / .34) 84%, transparent 94%); background-size: 160% 100%; animation: foil 24s ease-in-out infinite alternate; }
+@keyframes foil { to { background-position: 100% 0; } }
+html[data-theme="dark"] { --sweep-a: .22; --foil-a: .3; }
+html[data-theme="light"] { --sweep-a: .4; --foil-a: .65; }
+
+/* Liquid chrome type: sharp horizon band like polished metal */
+html[data-theme="dark"] { --t1: var(--fruit-50); --t2: var(--fruit-200); --t3: var(--fruit-500); --t4: var(--fruit-900); --t5: var(--fruit-600); --t6: var(--fruit-300); }
+html[data-theme="light"] { --t1: var(--fruit-500); --t2: var(--fruit-700); --t3: var(--fruit-900); --t4: var(--fruit-400, var(--fruit)); --t5: var(--fruit-200); --t6: var(--fruit-500); }
+.chrome-text { color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat;
+  background-image: linear-gradient(105deg, transparent 40%, oklch(1 0 0 / .85) 50%, transparent 60%), linear-gradient(180deg, var(--t1) 0%, var(--t2) 30%, var(--t3) 47%, var(--t4) 50%, var(--t5) 62%, var(--t6) 100%);
+  background-size: 260% 100%, 100% 100%; background-position: 170% 0, 0 0; animation: sweep 7s var(--std) infinite; }
+@keyframes sweep { 0%, 35% { background-position: 170% 0, 0 0; } 80%, 100% { background-position: -70% 0, 0 0; } }
+
+/* Hero layout */
+.hero { min-height: max(100svh, 760px); display: block; padding: 0; }
+.hero-core { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(130px, 21vh, 210px); }
+.hero .display { font-size: clamp(96px, 25vw, 400px); line-height: .8; margin: -.16em 0 0; padding: .16em .08em .08em; }
+.hero-cta { justify-content: center; margin-top: clamp(24px, 4vh, 44px); position: relative; z-index: 5; }
+.hero .horizon { translate: -50% 90%; }
+.hero-dock { position: absolute; z-index: 6; left: 50%; bottom: clamp(28px, 6vh, 64px); translate: -50% 0; margin: 0; }
+.flavor-dock { display: inline-flex; gap: 14px; padding: 10px 14px; border-radius: var(--r-pill); }
+
+.hero-art { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.fx { position: absolute; translate: calc(var(--px, 0) * var(--d, 10) * 1px) calc(var(--py, 0) * var(--d, 10) * 1px); transition: translate .8s var(--std); }
+.fx .fr, .fx svg { display: block; width: 100%; height: auto; }
+.fx .bob { rotate: var(--r, 0deg); }
+.fx-slice { z-index: 1; right: 3%; top: 12%; width: clamp(220px, 31vw, 520px); --d: 14; --r: 8deg; }
+.fx-lime { z-index: 5; left: 30%; top: 14%; width: clamp(80px, 10vw, 170px); --d: 40; --r: -20deg; }
+.fx-straw { z-index: 5; left: 3%; top: 26%; width: clamp(130px, 17vw, 290px); --d: 36; --r: -16deg; }
+.fx-cherry { z-index: 5; left: 18%; top: 71%; width: clamp(100px, 14vw, 240px); --d: 50; --r: 12deg; }
+.fx-wedge { z-index: 5; right: 11%; top: 64%; width: clamp(130px, 17vw, 300px); --d: 30; --r: -10deg; }
+.fx-chrome { z-index: 2; left: 41%; top: 9%; width: clamp(28px, 4vw, 68px); --d: 56; }
+.fx-metal { z-index: 5; left: 64%; top: 77%; width: clamp(38px, 5.4vw, 92px); --d: 46; }
+.fx-d1 { z-index: 5; right: 28%; top: 20%; width: clamp(16px, 2.3vw, 38px); --d: 60; }
+.fx-d2 { z-index: 5; left: 26%; top: 56%; width: clamp(14px, 1.9vw, 32px); --d: 66; }
+.fx-d3 { z-index: 5; right: 4%; top: 58%; width: clamp(12px, 1.6vw, 26px); --d: 70; }
+.fx .orb { --s: 100%; width: 100%; }
+.fx-slice .slice { --s: 100%; }
+.fx-lime .slice { --s: 100%; }
+.fx .drop-svg { filter: none; }
+
+/* Floating glass cards */
+.fcard { --d: 20; translate: calc(var(--px, 0) * var(--d) * 1px) calc(var(--py, 0) * var(--d) * 1px); transition: translate .8s var(--std); position: absolute; z-index: 6; padding: 14px 16px; border-radius: var(--r-xl); display: flex; flex-direction: column; gap: 10px; background-color: color-mix(in oklch, var(--s1) 55%, transparent); --rim: linear-gradient(160deg, var(--glass-line), oklch(1 0 0 / .05) 50%, var(--fruit-300)); }
+.fcard.stat { right: 6%; top: 52%; width: 210px; --d: 24; }
+.fcard.stat .big-num { font-size: 38px; }
+.fcard.mini { left: 3%; top: 55%; width: 250px; }
+.fcard .row { gap: 10px; }
+.fcard b { font: 600 14px/18px var(--font); }
+@media (max-width: 1100px) { .fcard { display: none; } .fx-cherry { left: 4%; top: 70%; } .fx-wedge { right: 3%; } }
+@media (max-width: 700px) {
+  .fx-straw { left: -4%; top: 14%; } .fx-slice { right: -10%; top: 10%; } .fx-lime, .fx-chrome, .fx-metal { display: none; } .fx-cherry { top: 60%; left: 2%; } .fx-wedge { top: 58%; right: -4%; }
+  .hero-core { padding-top: 150px; } .hero .horizon { translate: -50% 93%; }
+}
