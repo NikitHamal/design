@@ -33,7 +33,7 @@ const io = new IntersectionObserver((es) => {
   links.forEach((a) => a.toggleAttribute('aria-current', false));
   links.forEach((a) => a.removeAttribute('aria-current'));
   const cur = links.find((a) => a.getAttribute('href') === '#' + id);
-  if (cur) { cur.setAttribute('aria-current', 'true'); cur.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+  if (cur) { cur.setAttribute('aria-current', 'true'); nav.scrollTo({ left: cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2, behavior: 'smooth' }); }
   placeNav();
 }, { rootMargin: '-45% 0px -50% 0px' });
 secs.forEach((s) => io.observe(s));

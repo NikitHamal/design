@@ -46,7 +46,7 @@ html[data-theme="light"] .glass { --rim: linear-gradient(165deg, oklch(1 0 0 / .
 .lacquer { --rim: linear-gradient(170deg, oklch(1 0 0 / .55), oklch(1 0 0 / 0) 40%, oklch(.85 .14 var(--h2) / .4)); }
 
 /* Print: two-colour riso halftone on paper. Dots are drawn by art.js. */
-.print { overflow: hidden; color: var(--ink); background: var(--f-50); }
+.print { overflow: hidden; color: oklch(.24 .08 var(--h)); background: oklch(.96 .03 var(--h2)); }
 .print svg.ht { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; mix-blend-mode: multiply; }
 .print::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-k) 0 0 / 220px; opacity: .22; }
 .print { --rim: linear-gradient(160deg, oklch(1 0 0 / .8), oklch(0 0 0 / .08)); }

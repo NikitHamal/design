@@ -7,12 +7,12 @@ const f = (n) => n.toFixed(2);
 
 /* A cut citrus. opts: id (unique), n segments, sacs per segment, rough (peel bump), detail */
 export function citrus({ id = 'c', n = 10, sacs = 70, detail = true, seed = 3 } = {}) {
-  const rand = rng(seed), R = 96, pith = 88, r1 = 80, r0 = 9, step = (Math.PI * 2) / n, gap = 0.05;
+  const rand = rng(seed), R = 96, pith = 90, r1 = 84, r0 = 8, step = (Math.PI * 2) / n, gap = 0.035;
   let segs = '', sacsSvg = '';
   for (let i = 0; i < n; i++) {
     const a = i * step - Math.PI / 2, w = step / 2 - gap, wi = w * 0.22;
     const [ox0, oy0] = P(r1, a - w), [ox1, oy1] = P(r1, a + w), [ix0, iy0] = P(r0, a - wi), [ix1, iy1] = P(r0, a + wi);
-    segs += `<path d="M${f(ix0)} ${f(iy0)} L${f(ox0)} ${f(oy0)} A${r1} ${r1} 0 0 1 ${f(ox1)} ${f(oy1)} L${f(ix1)} ${f(iy1)} Z" fill="url(#${id}-seg)" stroke="var(--f-50)" stroke-width="5.5" stroke-linejoin="round"/>`;
+    segs += `<path d="M${f(ix0)} ${f(iy0)} L${f(ox0)} ${f(oy0)} A${r1} ${r1} 0 0 1 ${f(ox1)} ${f(oy1)} L${f(ix1)} ${f(iy1)} Z" fill="url(#${id}-seg)" stroke="var(--f-50)" stroke-width="4" stroke-linejoin="round"/>`;
     if (!detail) continue;
     for (let k = 0; k < sacs; k++) {
       const rr = r0 + 8 + rand() * (r1 - r0 - 14), spread = (w * (0.28 + (rr / r1) * 0.72)) * 0.86, aa = a + (rand() * 2 - 1) * spread;
@@ -27,12 +27,12 @@ export function citrus({ id = 'c', n = 10, sacs = 70, detail = true, seed = 3 } 
   <radialGradient id="${id}-rind" cx="38%" cy="30%" r="80%"><stop offset="0" style="stop-color:var(--f-400)"/><stop offset=".6" style="stop-color:var(--f-600)"/><stop offset="1" style="stop-color:var(--f-800)"/></radialGradient>
   <radialGradient id="${id}-gl" cx="30%" cy="22%" r="62%"><stop offset="0" stop-color="white" stop-opacity=".5"/><stop offset=".5" stop-color="white" stop-opacity=".08"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
   <filter id="${id}-wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="${seed}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.2"/></filter>
-  <filter id="${id}-bump" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${seed + 4}" result="t"/><feDiffuseLighting in="t" surfaceScale="2.6" diffuseConstant="1.1" lighting-color="white"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting></filter>
+  <filter id="${id}-bump" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${seed + 4}" result="t"/><feDiffuseLighting in="t" surfaceScale="2.6" diffuseConstant="1.1" lighting-color="white" result="l"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter>
   <clipPath id="${id}-clip"><circle r="${R}"/></clipPath>
 </defs>
 <g class="spin">
   <circle r="${R}" fill="url(#${id}-rind)"/>
-  <circle r="${R}" filter="url(#${id}-bump)" style="mix-blend-mode:soft-light" opacity=".95"/>
+  <circle r="${R}" fill="white" filter="url(#${id}-bump)" style="mix-blend-mode:soft-light" opacity=".95"/>
   <circle r="${pith}" style="fill:var(--f-50)" filter="url(#${id}-wob)"/>
   <circle r="${pith - 3}" fill="none" style="stroke:var(--f-100)" stroke-width="4" opacity=".7"/>
   <g filter="url(#${id}-wob)">${segs}</g>
