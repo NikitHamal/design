@@ -43,3 +43,27 @@ dialog[open]::backdrop { opacity: 1; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; max-width: 480px; width: 100%; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--inverse-surface); color: var(--inverse-on-surface); font: 400 14px/20px var(--font); animation: nds-rise .45s var(--spring) both; }
 .toast .btn { color: var(--inverse-primary); height: 32px; margin: -4px -8px -4px auto; }
 .toast.out { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+
+/* Menu refinements: roomier rows, check mark on the selected row, listbox scroll */
+.menu { padding: var(--sp-2); border-radius: var(--r-2xl); }
+.menu-item { border-radius: var(--r-lg); transition: background-color .2s, color .2s, border-radius var(--t-spring) var(--spring); }
+@media (hover: hover) { .menu-item:hover { border-radius: var(--r-xl); } }
+.menu-item .chk { margin-left: auto; opacity: 0; transform: scale(.6); transition: opacity .2s, transform var(--t-spring-fast) var(--spring); }
+.menu-item[aria-checked="true"] .chk, .menu-item[aria-selected="true"] .chk { opacity: 1; transform: none; }
+.menu-item[aria-selected="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.menu-item.kb { background: var(--sc-high); }
+.menu-item .dot.l { width: 14px; height: 14px; background: var(--primary); }
+.menu-item .meta { margin-left: auto; font: 400 12px/16px var(--font); color: var(--on-surface-variant); }
+.menu-item .stack { gap: 0; } .menu-item .sub { font: 400 12px/16px var(--font); color: var(--on-surface-variant); }
+.menu.listbox { max-height: min(320px, 60dvh); overflow-y: auto; scrollbar-width: thin; }
+.menu .sep { height: 1px; background: var(--outline-variant); margin: var(--sp-1) var(--sp-2); }
+
+/* Dropdown: the native select, replaced. Same field, a listbox menu. */
+.dd { position: relative; display: block; }
+.dd > select { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.dd-btn { display: flex; align-items: center; text-align: left; width: 100%; cursor: pointer; }
+.dd-btn > span:first-child { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd-btn[aria-expanded="true"] { border-color: var(--primary); border-radius: var(--r-2xl); }
+.dd-btn .ic { position: absolute; right: 14px; color: var(--on-surface-variant); transition: transform var(--t-spring-fast) var(--spring); }
+.dd-btn[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.dd-btn { background-image: none; }

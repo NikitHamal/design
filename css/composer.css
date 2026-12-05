@@ -1,0 +1,54 @@
+/* Prompt composer. One container, optional context strip, auto-growing field, one toolbar.
+   Rendered by NDS composer (js/composer.js) from <div class="cmp" data-composer>. */
+
+.cmp { position: relative; display: flex; flex-direction: column; border-radius: var(--r-3xl); background: var(--sc-lowest); border: 1px solid var(--outline-variant); padding: var(--sp-2); transition: border-color .2s, border-radius var(--t-spring) var(--spring); }
+.cmp:focus-within { border-color: var(--outline); }
+.cmp.drop { border-color: var(--primary); border-style: dashed; }
+.cmp.busy { border-color: var(--primary); }
+
+.cmp-ctx { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; padding: var(--sp-1) var(--sp-1) var(--sp-2); }
+.cmp-ctx::-webkit-scrollbar { display: none; } .cmp-ctx:empty { display: none; }
+.cmp-file { display: inline-flex; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 var(--sp-1) 0 var(--sp-3); border-radius: var(--r-lg); background: var(--sc-high); color: var(--on-surface); font: 500 13px/1 var(--font); flex: none; max-width: 220px; animation: nds-rise .4s var(--spring) both; }
+.cmp-file .ic { font-size: 18px; color: var(--on-surface-variant); } .cmp-file .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-file.img { padding-left: 4px; } .cmp-file.img img { width: 32px; height: 32px; object-fit: cover; border-radius: var(--r-sm); }
+.cmp-file .rm { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--on-surface-variant); transition: background-color .2s, transform .35s var(--spring); }
+.cmp-file .rm .ic { font-size: 16px; } .cmp-file .rm:hover { background: var(--sc-highest); } .cmp-file .rm:active { transform: scale(.85); }
+
+.cmp-queue { display: flex; align-items: center; gap: var(--sp-2); margin: 0 var(--sp-1) var(--sp-2); padding: 0 var(--sp-1) 0 var(--sp-3); height: 40px; border-radius: var(--r-lg); background: var(--sc-low); font: 400 13px/18px var(--font); color: var(--on-surface-variant); }
+.cmp-queue[hidden] { display: none; } .cmp-queue .q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--on-surface); }
+
+.cmp textarea { width: 100%; border: 0; outline: 0; background: transparent; resize: none; font: 400 15px/24px var(--font); letter-spacing: .1px; padding: var(--sp-2) var(--sp-3); min-height: 40px; max-height: 220px; field-sizing: content; color: var(--on-surface); }
+.cmp textarea::placeholder { color: var(--on-surface-variant); opacity: .85; }
+.cmp.big textarea { min-height: 120px; max-height: 50dvh; }
+.cmp-bar { display: flex; align-items: center; gap: var(--sp-1); padding-top: var(--sp-1); min-width: 0; }
+.cmp-bar .grow { flex: 1; }
+
+/* Toolbar controls */
+.cmp-pill { height: var(--ctl); display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--sp-3); border-radius: var(--r-pill); background: transparent; color: var(--on-surface-variant); font: 500 13px/1 var(--font); white-space: nowrap; flex: none; transition: background-color .2s, color .2s, border-radius var(--t-spring) var(--spring), transform .4s var(--spring); }
+.cmp-pill .ic { font-size: 18px; } .cmp-pill .ic.x { font-size: 16px; margin-right: -2px; transition: transform var(--t-spring-fast) var(--spring); }
+.cmp-pill[aria-expanded="true"] .ic.x { transform: rotate(180deg); }
+@media (hover: hover) { .cmp-pill:hover { background: var(--sc-high); color: var(--on-surface); border-radius: var(--r-xl); } }
+.cmp-pill:active { transform: scale(.95); transition-duration: .12s; }
+.cmp-pill[aria-expanded="true"], .cmp-pill.on { background: var(--secondary-container); color: var(--on-secondary-container); }
+.cmp-mode { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--sc-high); position: relative; flex: none; }
+.cmp-mode button { position: relative; z-index: 1; height: calc(var(--ctl) - 6px); padding: 0 var(--sp-3); border-radius: var(--r-pill); font: 500 13px/1 var(--font); color: var(--on-surface-variant); display: inline-flex; align-items: center; gap: 6px; transition: color .2s; }
+.cmp-mode button .ic { font-size: 16px; } .cmp-mode button[aria-pressed="true"] { color: var(--on-primary); }
+.cmp-mode .ind { position: absolute; top: 3px; left: 0; height: calc(100% - 6px); border-radius: var(--r-pill); background: var(--primary); transition: transform var(--t-spring) var(--spring), width var(--t-spring) var(--spring); }
+
+/* Send: arrow when ready, stop while the agent works */
+.cmp-send { position: relative; width: var(--ctl); height: var(--ctl); border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--sc-high); color: var(--on-surface-variant); transition: background-color .25s, color .25s, transform .4s var(--spring), border-radius var(--t-spring) var(--spring); }
+.cmp-send .ic { grid-area: 1/1; transition: opacity .2s, transform var(--t-spring-fast) var(--spring); } .cmp-send .stop { opacity: 0; transform: scale(.4) rotate(-90deg); }
+.cmp-send.ready { background: var(--primary); color: var(--on-primary); } .cmp-send:active { transform: scale(.9); border-radius: var(--r-lg); transition-duration: .12s; }
+.cmp.busy .cmp-send { background: var(--primary); color: var(--on-primary); border-radius: var(--r-lg); }
+.cmp.busy .cmp-send .up { opacity: 0; transform: scale(.4) rotate(90deg); } .cmp.busy .cmp-send .stop { opacity: 1; transform: none; }
+.cmp-send:disabled { cursor: default; }
+
+/* Slash and mention popup, floats above the field */
+.cmp-pop { position: absolute; left: var(--sp-2); right: var(--sp-2); bottom: calc(100% + var(--sp-2)); max-width: 420px; padding: var(--sp-2); border-radius: var(--r-2xl); background: var(--float); border: 1px solid var(--float-line); display: none; flex-direction: column; gap: 2px; z-index: 20; max-height: 280px; overflow-y: auto; scrollbar-width: none; }
+.cmp-pop.open { display: flex; animation: nds-rise .3s var(--spring) both; }
+.cmp-pop .menu-item .n { font-weight: 600; } .cmp-pop .menu-item .ic { font-size: 20px; }
+
+.cmp.landing { padding: var(--sp-3); border-radius: var(--r-4xl); } .cmp.landing textarea { font-size: 17px; line-height: 26px; min-height: 64px; padding: var(--sp-3) var(--sp-4); }
+.cmp.compact .cmp-bar > :not(.grow):not(.cmp-send):not([data-cmp-add]) { display: none; }
+@media (max-width: 520px) { .cmp-pill .lbl { display: none; } .cmp-mode button .lbl { display: none; } .cmp-pill { padding: 0 var(--sp-2); } }
+.cmp-log { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-end; } .cmp-log .bubble { max-width: 80%; }

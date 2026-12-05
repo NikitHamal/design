@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/overlay.css">
   <link rel="stylesheet" href="css/navigation.css">
   <link rel="stylesheet" href="css/data.css">
+  <link rel="stylesheet" href="css/composer.css">
   <style>
     .layout { display: grid; grid-template-columns: 200px 1fr; gap: var(--sp-8); align-items: start; }
     .toc { position: sticky; top: calc(var(--topbar-h) + var(--sp-4)); display: flex; flex-direction: column; gap: 2px; }
@@ -33,7 +34,7 @@
   <main class="page">
     <div class="layout">
       <nav class="toc" aria-label="On this page">
-        <a href="#actions">Actions</a><a href="#selection">Selection</a><a href="#inputs">Inputs</a><a href="#lists">Lists</a><a href="#identity">Identity</a><a href="#feedback">Feedback</a><a href="#overlays">Overlays</a><a href="#navigation">Navigation</a><a href="#data">Data</a><a href="#agent">Agent UI</a>
+        <a href="#actions">Actions</a><a href="#selection">Selection</a><a href="#inputs">Inputs</a><a href="#composer">Composer</a><a href="#lists">Lists</a><a href="#identity">Identity</a><a href="#feedback">Feedback</a><a href="#overlays">Overlays</a><a href="#navigation">Navigation</a><a href="#data">Data</a><a href="#agent">Agent UI</a>
       </nav>
       <div>
 
@@ -94,7 +95,19 @@
             <div class="search wide"><span class="ic">search</span><input placeholder="Search projects" aria-label="Search"></div>
             <div class="cmd-field wide"><input placeholder="Name your project" aria-label="Project name"><button class="go" aria-label="Create"><span class="ic">arrow_upward</span></button></div>
             <div class="otp"><input maxlength="1" value="4"><input maxlength="1" value="8"><input maxlength="1"><input maxlength="1"></div>
-            <div class="composer wide"><textarea rows="1" placeholder="Ask anything"></textarea><div class="tools"><button class="ibtn sm" aria-label="Add"><span class="ic">add</span></button><span class="pill-sel"><span class="ic s">auto_awesome</span>Fast model<span class="ic s">expand_more</span></span><span class="grow"></span><button class="ibtn sm" aria-label="Dictate"><span class="ic">mic</span></button><button class="send" aria-label="Send"><span class="ic">arrow_upward</span></button></div></div>
+            
+          </div>
+        </section>
+
+        <section class="c" id="composer">
+          <h2>Prompt composer</h2>
+          <div class="demo">
+            <h3>Full</h3>
+            <div class="stack wide"><div class="cmp-log" id="log"></div><div data-composer data-demo="#log"></div></div>
+            <h3>Landing</h3>
+            <div class="wide"><div data-composer data-variant="landing" data-modes="" data-placeholder="Ask anything"></div></div>
+            <h3>Compact</h3>
+            <div class="wide"><div data-composer data-variant="compact" data-placeholder="Reply"></div></div>
           </div>
         </section>
 
@@ -198,6 +211,7 @@
     </div>
   </main>
   <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/composer.js"></script>
   <script>document.getElementById('ind').indeterminate = true;</script>
 </body>
 </html>

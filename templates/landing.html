@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/overlay.css">
   <link rel="stylesheet" href="../css/navigation.css">
   <link rel="stylesheet" href="../css/data.css">
+  <link rel="stylesheet" href="../css/composer.css">
   <style>
     .l-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--sp-12); align-items: center; padding-block: var(--sp-16) var(--sp-20); }
     .l-phone { width: 300px; height: 600px; justify-self: center; border-radius: 44px; background: var(--surface); border: 1px solid var(--outline-variant); display: flex; flex-direction: column; overflow: hidden; padding: var(--sp-4); gap: var(--sp-3); }
@@ -36,7 +37,7 @@
           <div class="bubble">Make the hero bigger</div>
           <div class="reply"><div class="tool"><span class="ic">edit</span><span class="verb">Edited</span><span class="subj">index.html</span></div><div class="tool running"><span class="ic">visibility</span><span class="verb">Previewing</span></div></div>
         </div>
-        <div class="composer"><textarea rows="1" placeholder="Ask anything"></textarea><div class="tools"><span class="grow"></span><span class="send"><span class="ic">arrow_upward</span></span></div></div>
+        <div data-composer data-variant="landing" data-placeholder="Ask anything"></div>
       </div>
     </section>
     <section class="band" id="how">
@@ -53,5 +54,6 @@
     <section class="cta" id="start"><h2 class="section-title">Start a project</h2><a class="btn filled lg" href="#">Get the app</a></section>
   </main>
   <script type="module" src="../js/site.js"></script>
+  <script type="module" src="../js/composer.js"></script>
 </body>
 </html>

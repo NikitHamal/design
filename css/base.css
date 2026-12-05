@@ -88,3 +88,10 @@ dialog { margin: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .loader { animation: none; }
 }
+
+/* Theme and palette switches: one frame, no staggered transitions, no flicker */
+html.nds-switching *, html.nds-switching *::before, html.nds-switching *::after { transition: none !important; animation-play-state: paused !important; }
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+/* Docs chrome is injected by js/site.js: hold its space so nothing jumps */
+body[data-page]:not([data-chrome])::before { content: ''; display: block; height: var(--topbar-h); border-bottom: 1px solid var(--outline-variant); }

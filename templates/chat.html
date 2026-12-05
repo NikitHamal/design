@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../css/overlay.css">
   <link rel="stylesheet" href="../css/navigation.css">
   <link rel="stylesheet" href="../css/data.css">
+  <link rel="stylesheet" href="../css/composer.css">
   <style>
     .app { display: flex; flex-direction: column; height: calc(100dvh - var(--topbar-h)); max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
     .feed { flex: 1; overflow-y: auto; padding: var(--sp-4) 0; scrollbar-width: none; }
@@ -36,9 +37,10 @@
     </div></div>
     <div class="dock">
       <div class="plan"><div class="plan-item done"><span class="ic s">check_circle</span>Read the header</div><div class="plan-item"><span class="ic s">radio_button_unchecked</span>Write pricing.html</div><div class="plan-item"><span class="ic s">radio_button_unchecked</span>Build and check</div></div>
-      <div class="composer"><textarea rows="1" placeholder="Ask anything"></textarea><div class="tools"><button class="ibtn sm" aria-label="Add"><span class="ic">add</span></button><span class="pill-sel"><span class="ic s">auto_awesome</span>Fast<span class="ic s">expand_more</span></span><span class="grow"></span><button class="ibtn sm" aria-label="Dictate"><span class="ic">mic</span></button><button class="send" aria-label="Send"><span class="ic">arrow_upward</span></button></div></div>
+      <div data-composer data-demo=".chat"></div>
     </div>
   </div>
   <script type="module" src="../js/site.js"></script>
+  <script type="module" src="../js/composer.js"></script>
 </body>
 </html>
