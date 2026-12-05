@@ -1,0 +1,83 @@
+/* Juice 2 tokens. A flavor is a citrus: one hue (--h), a highlight hue (--h2), a chroma (--c).
+   Mode is html[data-theme="light|dark"]. Hues stay between red and green: never blue, never purple. */
+
+@font-face { font-family: 'Fraunces'; font-weight: 100 900; font-display: swap; src: url('../../fonts/Fraunces-Full.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('../../fonts/Poppins-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('../../fonts/Poppins-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('../../fonts/Poppins-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('../../fonts/Poppins-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: swap; src: url('../../fonts/JetBrainsMono.ttf') format('truetype'); }
+
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --mx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --my { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+
+/* Flavors */
+:root, [data-flavor="blood"] { --h: 30; --h2: 58; --c: .21; }
+[data-flavor="tangerine"]    { --h: 56; --h2: 88; --c: .2; }
+[data-flavor="lemon"]        { --h: 98; --h2: 112; --c: .18; }
+[data-flavor="lime"]         { --h: 132; --h2: 108; --c: .21; }
+[data-flavor="grapefruit"]   { --h: 12; --h2: 48; --c: .19; }
+[data-flavor="pomelo"]       { --h: 118; --h2: 96; --c: .13; }
+
+:root, [data-flavor] {
+  --display: 'Fraunces', 'Playfair Display', Georgia, serif;
+  --font: 'Poppins', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --wonk: 'SOFT' 100, 'WONK' 1;
+
+  /* Ramp. 50 is flesh, base is rind, 900 is the seed. */
+  --f-50: oklch(.975 calc(var(--c) * .2) var(--h2));
+  --f-100: oklch(.94 calc(var(--c) * .42) var(--h2));
+  --f-200: oklch(.88 calc(var(--c) * .72) var(--h2));
+  --f-300: oklch(.81 calc(var(--c) * .92) calc(var(--h) + 8));
+  --f-400: oklch(.74 var(--c) var(--h));
+  --f-500: oklch(.66 var(--c) calc(var(--h) - 3));
+  --f-600: oklch(.56 var(--c) calc(var(--h) - 7));
+  --f-700: oklch(.45 calc(var(--c) * .86) calc(var(--h) - 10));
+  --f-800: oklch(.33 calc(var(--c) * .62) calc(var(--h) - 12));
+  --f-900: oklch(.22 calc(var(--c) * .4) calc(var(--h) - 12));
+  --fruit: var(--f-400);
+  --on-fruit: oklch(.2 .045 calc(var(--h) - 8));
+
+  /* Horizon chrome: a hard line in the middle is what makes polished metal read as metal. */
+  --chrome: linear-gradient(180deg, oklch(.99 .03 var(--h2)) 0%, oklch(.9 .1 var(--h2)) 24%, oklch(.7 var(--c) var(--h)) 47%, oklch(.3 .09 calc(var(--h) - 12)) 50%, oklch(.62 var(--c) var(--h)) 54%, oklch(.86 .13 var(--h2)) 80%, oklch(.98 .05 var(--h2)) 100%);
+
+  /* Shape, space, motion */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 22px; --r-xl: 28px; --r-2xl: 36px; --r-3xl: 48px; --r-pill: 60px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 112px;
+  --shell: 1280px; --gutter: clamp(16px, 4vw, 48px);
+  --std: cubic-bezier(.2, 0, 0, 1); --emph: cubic-bezier(.05, .7, .1, 1);
+  --spring: linear(0, .22 4%, .62 9%, .96 15%, 1.1 20%, 1.13 24%, 1.08 30%, 1.02 38%, .99 46%, 1 60%, 1);
+  --spring-soft: linear(0, .12 3%, .4 8%, .78 15%, 1.04 22%, 1.1 28%, 1.06 36%, 1.01 48%, .99 62%, 1);
+  --t-fast: .16s; --t: .42s; --t-slow: .9s;
+
+  /* Grain: speckle from fractal noise. Light speckle on dark, dark on light. */
+  --grain-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.7 0 0 0 -.66'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-k: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.66'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Peel: lit bumps, grey. Blend it over a fruit fill. */
+  --peel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='2' seed='7' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' surfaceScale='3.4' diffuseConstant='1.05' lighting-color='white'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Dark: stained, never black */
+html[data-theme="dark"], html[data-theme="dark"] [data-flavor] {
+  color-scheme: dark;
+  --bg: oklch(.16 .04 var(--h));
+  --s1: oklch(.2 .045 var(--h)); --s2: oklch(.245 .05 var(--h)); --s3: oklch(.29 .055 var(--h));
+  --ink: oklch(.97 .02 var(--h2)); --ink-2: oklch(.84 .035 var(--h2)); --ink-3: oklch(.68 .045 var(--h2));
+  --line: oklch(1 0 0 / .1); --line-2: oklch(1 0 0 / .2);
+  --glass: oklch(1 0 0 / .075); --glass-2: oklch(1 0 0 / .13); --listbox: oklch(.22 .05 var(--h));
+  --grain: var(--grain-w); --grain-a: .1; --foil-a: 1;
+  --mesh-1: oklch(.62 var(--c) var(--h) / .62); --mesh-2: oklch(.8 var(--c) var(--h2) / .42); --mesh-3: oklch(.4 var(--c) calc(var(--h) - 14) / .7);
+}
+/* Light: sun on a counter */
+html[data-theme="light"], html[data-theme="light"] [data-flavor] {
+  color-scheme: light;
+  --bg: oklch(.955 .035 var(--h2));
+  --s1: oklch(.985 .014 var(--h2)); --s2: oklch(.965 .026 var(--h2)); --s3: oklch(.93 .04 var(--h2));
+  --ink: oklch(.22 .05 var(--h)); --ink-2: oklch(.38 .05 var(--h)); --ink-3: oklch(.5 .05 var(--h));
+  --line: oklch(.3 .05 var(--h) / .12); --line-2: oklch(.3 .05 var(--h) / .22);
+  --glass: oklch(1 0 0 / .42); --glass-2: oklch(1 0 0 / .62); --listbox: oklch(.99 .01 var(--h2));
+  --grain: var(--grain-k); --grain-a: .12; --foil-a: .7;
+  --mesh-1: oklch(.78 var(--c) var(--h) / .75); --mesh-2: oklch(.9 calc(var(--c) * .8) var(--h2) / .85); --mesh-3: oklch(.68 var(--c) calc(var(--h) - 14) / .55);
+}

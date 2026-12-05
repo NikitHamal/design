@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Juice 2: Nikit Design System</title>
+  <meta name="theme-color" content="#1c0f0a">
+  <script src="js/init.js"></script>
+  <link rel="preload" href="../fonts/Fraunces-Full.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/materials.css">
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+  <div class="stage" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="sweep"></i></div>
+
+  <div class="bar glass">
+    <a class="brand" href="#top" aria-label="Juice 2"><span class="mark" data-citrus='{"n":8,"detail":false}'></span>Juice</a>
+    <nav aria-label="Sections">
+      <i class="ind gel"></i>
+      <a href="#materials">Materials</a><a href="#color">Color</a><a href="#type">Type</a><a href="#controls">Controls</a><a href="#screens">Screens</a><a href="#motion">Motion</a><a href="#contract">Contract</a>
+    </nav>
+    <div class="tools">
+      <button class="btn glass icon sm" id="theme" aria-label="Switch theme" data-tip="Theme"><span data-theme-ic></span></button>
+    </div>
+  </div>
+
+  <main id="top">
+    <header class="hero shell">
+      <div class="hero-art" data-citrus='{"n":10,"sacs":84}' data-reveal></div>
+      <div class="hero-art sm" data-citrus='{"n":8,"sacs":36,"seed":11}'></div>
+
+      <div class="hero-card glass" data-reveal>
+        <h2 data-flavor-name>Blood orange</h2>
+        <div class="ramp" id="hero-ramp"></div>
+        <div class="vals"><span class="mono" id="hero-oklch">oklch(.74 .21 30)</span><button class="btn ghost sm icon" data-tip="Copy" id="hero-copy" data-ic="copy" data-s="17"></button></div>
+      </div>
+
+      <div class="word" data-reveal>
+        <h1 class="foil-text">Juice</h1>
+        <span class="two gel">2</span>
+      </div>
+
+      <div class="hero-foot" data-reveal>
+        <div class="dock glass" id="dock"><i class="ind gel"></i></div>
+        <div class="hero-cta">
+          <button class="btn gel lg" id="copy-contract"><span data-ic="copy" data-s="18"></span>Copy contract</button>
+          <a class="btn glass lg" href="#lab"><span data-ic="sliders" data-s="18"></span>Mesh lab</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="materials"><div class="shell">
+      <div class="sec-h" data-reveal><h2>Materials</h2></div>
+      <div class="mats">
+        <article class="tile mesh m-gel span-7" data-reveal>
+          <button class="slab gel" data-toast="Pressed"><span class="big-word">Gel</span></button>
+          <span class="float-a gel" data-ic="bolt" data-s="30" data-w="2"></span>
+          <span class="float-b gel">Fresh</span>
+          <button class="chip tag" data-copy=".gel" data-label="Copied .gel"><span data-ic="copy" data-s="15"></span>.gel</button>
+        </article>
+        <article class="tile mesh span-5" data-reveal style="--i:1">
+          <div class="foil-plate foil" data-foil><span class="big-word">Foil</span></div>
+          <button class="chip tag" data-copy=".foil" data-label="Copied .foil"><span data-ic="copy" data-s="15"></span>.foil</button>
+        </article>
+        <article class="tile m-zest zest span-4" data-reveal>
+          <span class="big-word">Zest</span>
+          <button class="chip tag" data-copy=".zest" data-label="Copied .zest"><span data-ic="copy" data-s="15"></span>.zest</button>
+        </article>
+        <article class="tile mesh span-4" data-reveal style="--i:1">
+          <i class="drift gel" style="width:140px;height:140px;left:10%;top:6%"></i><i class="drift" style="width:120px;height:120px;right:8%;bottom:14%;background:var(--f-200)"></i>
+          <div class="glass-stack">
+            <div class="g glass"><span class="avatar" style="width:32px;height:32px"></span><div><b>Deploy ready</b><span>Branch main</span></div></div>
+            <div class="g glass"><span class="avatar" style="width:32px;height:32px"></span><div><b>Review requested</b><span>3 files</span></div></div>
+            <div class="g glass"><span class="avatar gel" style="width:38px;height:38px" data-ic="rocket" data-s="19"></span><div><b>Shipped</b><span>Just now</span></div></div>
+          </div>
+          <button class="chip tag" data-copy=".glass" data-label="Copied .glass"><span data-ic="copy" data-s="15"></span>.glass</button>
+        </article>
+        <article class="tile mesh span-4" data-reveal style="--i:2">
+          <div class="lacq-card lacquer"><span class="big-word">Lacquer</span><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge" style="color:inherit;background:oklch(1 0 0 / .14);border-color:oklch(1 0 0 / .22)">Candy</span><span data-ic="drop" data-s="26"></span></div></div>
+          <button class="chip tag" data-copy=".lacquer" data-label="Copied .lacquer"><span data-ic="copy" data-s="15"></span>.lacquer</button>
+        </article>
+        <article class="tile print print-tile span-12" data-reveal data-print="rad">
+          <span class="big-word">Print</span>
+          <button class="chip tag r" data-copy=".print" data-label="Copied .print"><span data-ic="copy" data-s="15"></span>.print</button>
+        </article>
+      </div>
+    </div></section>
+    <!-- sections -->
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Materials. Six surfaces that never use a shadow: depth is gloss, rim, bounce light and grain.
+   Each material owns its two pseudo-elements, so combine at most one material per element. */
+
+/* Gradient hairline rim, drawn with a mask */
+.gel::after, .foil::after, .glass::before, .zest::after, .lacquer::after, .print::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--rim, linear-gradient(165deg, oklch(1 0 0 / .6), oklch(1 0 0 / .06) 38%, oklch(1 0 0 / 0) 62%, oklch(1 0 0 / .3)));
+  -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0); -webkit-mask-composite: xor; mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+}
+.gel, .foil, .glass, .zest, .lacquer, .print { position: relative; isolation: isolate; border-radius: var(--rad, var(--r-xl)); }
+
+/* Gel: lit from above, bounce light from below, a dome gloss, darker toward the edge */
+.gel { color: var(--on-fruit); background: linear-gradient(180deg, var(--f-300) 0%, var(--f-400) 36%, var(--f-500) 74%, var(--f-600) 100%); }
+.gel::before { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(64% 50% at 50% 112%, oklch(.99 .14 var(--h2) / .9), oklch(.95 .14 var(--h2) / 0) 72%),
+    radial-gradient(44% 30% at 50% 21%, oklch(1 0 0 / .7), oklch(1 0 0 / 0) 100%),
+    linear-gradient(180deg, oklch(1 0 0 / .3), oklch(1 0 0 / 0) 42%),
+    radial-gradient(130% 120% at 50% 45%, transparent 58%, oklch(.36 var(--c) var(--h) / .32) 100%); }
+.gel { --rim: linear-gradient(180deg, oklch(1 0 0 / .85), oklch(1 0 0 / .08) 34%, oklch(1 0 0 / 0) 60%, oklch(.99 .12 var(--h2) / .6)); }
+
+/* Foil: brushed anisotropic metal. A conic gradient centred on the pointer, fine brush lines, grain. */
+.foil { overflow: hidden; color: var(--on-fruit);
+  background: conic-gradient(from var(--spin) at var(--mx) var(--my), oklch(.97 .04 var(--h2)), oklch(.72 .12 var(--h)), oklch(.99 .03 var(--h2)), oklch(.5 .12 calc(var(--h) - 10)), oklch(.9 .08 var(--h2)), oklch(.68 .13 var(--h)), oklch(.97 .04 var(--h2))); }
+.foil::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; mix-blend-mode: soft-light;
+  background: repeating-linear-gradient(90deg, oklch(1 0 0 / .55) 0 1px, oklch(0 0 0 / .45) 1px 2px, transparent 2px 5px), var(--grain-k) 0 0 / 180px; }
+.foil { --rim: linear-gradient(160deg, oklch(1 0 0 / .95), oklch(1 0 0 / .1) 40%, oklch(.3 .06 var(--h) / .25) 70%, oklch(1 0 0 / .6)); }
+
+/* Glass: frosted, tinted, refracting whatever is behind it */
+.glass { background: linear-gradient(150deg, var(--glass-2), var(--glass) 70%); -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7); }
+.glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; background: var(--grain) 0 0 / 260px; opacity: var(--grain-a); }
+html[data-theme="light"] .glass { --rim: linear-gradient(165deg, oklch(1 0 0 / .95), oklch(1 0 0 / .3) 40%, oklch(1 0 0 / .1) 60%, oklch(1 0 0 / .7)); }
+
+/* Zest: orange-peel, real lit bumps from fractal noise */
+.zest { overflow: hidden; color: var(--on-fruit); background: radial-gradient(120% 95% at 22% 12%, var(--f-300), var(--f-500) 52%, var(--f-700)); }
+.zest::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--peel) 0 0 / 170px; mix-blend-mode: soft-light; opacity: 1; }
+.zest { --rim: linear-gradient(160deg, oklch(1 0 0 / .5), oklch(1 0 0 / 0) 45%, oklch(0 0 0 / .18)); }
+
+/* Lacquer: candy deep colour, a hard window reflection, a second glint */
+.lacquer { overflow: hidden; color: oklch(.97 .03 var(--h2)); background: linear-gradient(168deg, var(--f-500) 0%, var(--f-700) 42%, var(--f-900) 100%); }
+.lacquer::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(140% 74% at 10% -14%, oklch(1 0 0 / .4) 0 56%, transparent 56.5%),
+    linear-gradient(112deg, transparent 58%, oklch(1 0 0 / .14) 58.2% 61.5%, transparent 61.7% 64%, oklch(1 0 0 / .08) 64.2% 65.5%, transparent 65.7%),
+    radial-gradient(90% 60% at 80% 120%, oklch(.75 var(--c) var(--h2) / .55), transparent 70%); }
+.lacquer { --rim: linear-gradient(170deg, oklch(1 0 0 / .55), oklch(1 0 0 / 0) 40%, oklch(.85 .14 var(--h2) / .4)); }
+
+/* Print: two-colour riso halftone on paper. Dots are drawn by art.js. */
+.print { overflow: hidden; color: var(--ink); background: var(--f-50); }
+.print svg.ht { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; mix-blend-mode: multiply; }
+.print::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-k) 0 0 / 220px; opacity: .22; }
+.print { --rim: linear-gradient(160deg, oklch(1 0 0 / .8), oklch(0 0 0 / .08)); }
+
+/* Orbless fruit swatch: a thin slice, used as the flavor mark */
+.slice-mark { display: block; border-radius: 50%; background: conic-gradient(from -8deg, var(--f-200) 0 29deg, var(--f-50) 29deg 31deg, var(--f-300) 31deg 59deg, var(--f-50) 59deg 61deg, var(--f-200) 61deg 89deg, var(--f-50) 89deg 91deg, var(--f-300) 91deg 119deg, var(--f-50) 119deg 121deg, var(--f-200) 121deg 149deg, var(--f-50) 149deg 151deg, var(--f-300) 151deg 179deg, var(--f-50) 179deg 181deg, var(--f-200) 181deg 209deg, var(--f-50) 209deg 211deg, var(--f-300) 211deg 239deg, var(--f-50) 239deg 241deg, var(--f-200) 241deg 269deg, var(--f-50) 269deg 271deg, var(--f-300) 271deg 299deg, var(--f-50) 299deg 301deg, var(--f-200) 301deg 329deg, var(--f-50) 329deg 331deg, var(--f-300) 331deg 359deg, var(--f-50) 359deg); }
