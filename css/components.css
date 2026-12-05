@@ -67,7 +67,7 @@
 .seg > button[aria-pressed="true"], .seg > button[aria-selected="true"] { background: var(--sel); color: var(--on-sel); font-weight: 600; } .seg > button:active { transform: scale(.97); transition-duration: .12s; }
 .seg.inline { display: inline-flex; }
 /* Segmented switch: one sliding indicator on a spring */
-.switcher { position: relative; display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--sc); }
+.switcher { align-self: flex-start; position: relative; display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--sc); }
 .switcher > button { position: relative; z-index: 1; height: calc(var(--ctl) - 4px); padding: 0 var(--sp-5); border-radius: var(--r-2xl); font: 500 14px/1 var(--font); color: var(--on-surface-variant); transition: color .2s; }
 .switcher > button[aria-selected="true"] { color: var(--on-primary-container); font-weight: 600; }
 .switcher > .ind { position: absolute; z-index: 0; top: 4px; left: 0; height: calc(100% - 8px); border-radius: var(--r-2xl); background: var(--primary-container); transition: transform var(--t-spring) var(--spring), width var(--t-spring) var(--spring); }
@@ -106,7 +106,7 @@
 .list.gapped { gap: var(--sp-2); } .list.gapped > .row-item { border-radius: var(--r-xl); }
 .row-item { display: flex; align-items: center; gap: var(--sp-4); min-height: var(--row-h); padding: var(--sp-2) var(--sp-4); width: 100%; text-align: left; color: var(--on-surface); transition: background-color .2s, border-radius var(--t-spring) var(--spring), transform .4s var(--spring); }
 a.row-item:active, button.row-item:active { transform: scale(.985); transition-duration: .12s; }
-.row-item .title { font: 500 14px/20px var(--font); } .row-item .meta { font: 400 12px/16px var(--font); color: var(--on-surface-variant); }
+.row-item .title, .row-item .meta { display: block; } .row-item .title { font: 500 14px/20px var(--font); } .row-item .meta { font: 400 12px/16px var(--font); color: var(--on-surface-variant); }
 .row-item .lead { color: var(--on-surface-variant); } .row-item[aria-current="true"], .row-item.on { background: var(--secondary-container); color: var(--on-secondary-container); }
 .section-label { padding: var(--sp-4) var(--sp-4) var(--sp-1); font: 600 12px/16px var(--font); letter-spacing: .3px; color: var(--on-surface-variant); }
 

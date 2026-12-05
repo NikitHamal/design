@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agent chat · NDS templates</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/shapes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/overlay.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/data.css">
+  <style>
+    .app { display: flex; flex-direction: column; height: calc(100dvh - var(--topbar-h)); max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+    .feed { flex: 1; overflow-y: auto; padding: var(--sp-4) 0; scrollbar-width: none; }
+    .dock { padding: var(--sp-2) 0 var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); }
+  </style>
+</head>
+<body data-page="templates" data-depth="1">
+  <div class="app">
+    <div class="tabs" style="border:0;padding-top:var(--sp-3)"><div class="seg inline" data-single><button aria-pressed="true"><span class="ic s">chat</span>Chat</button><button aria-pressed="false"><span class="ic s">code</span>Editor</button><button aria-pressed="false"><span class="ic s">visibility</span>Preview</button></div></div>
+    <div class="feed"><div class="chat">
+      <div class="bubble">Add a pricing page with two plans</div>
+      <div class="reply"><p>I will add a pricing page and link it from the header.</p>
+        <div class="think">Checking the header markup first.</div>
+        <div class="tool"><span class="ic">description</span><span class="verb">Read</span><span class="subj">index.html</span><span class="meta">42 lines</span></div>
+        <div class="tool"><span class="ic">edit_document</span><span class="verb">Created</span><span class="subj">pricing.html</span><span class="meta"><span class="plus">+86</span></span></div>
+        <div class="tool"><span class="ic">edit</span><span class="verb">Edited</span><span class="subj">index.html</span><span class="meta"><span class="plus">+1</span> <span class="minus">-0</span></span></div>
+        <div class="diff"><div>&lt;nav&gt;</div><div class="add">&lt;a href="pricing.html"&gt;Pricing&lt;/a&gt;</div><div>&lt;/nav&gt;</div></div>
+        <div class="tool running"><span class="ic">terminal</span><span class="verb">Running</span><span class="subj">npm run build</span></div>
+      </div>
+      <div class="ask"><div class="steps"><i class="done"></i><i class="cur"></i></div><b class="t-title-s">Which plans should it show</b><label class="opt"><input type="radio" name="p" class="radio" checked>Free and Pro</label><label class="opt"><input type="radio" name="p" class="radio">Free, Pro and Team</label><div class="row"><span class="grow"></span><button class="btn filled sm">Continue</button></div></div>
+    </div></div>
+    <div class="dock">
+      <div class="plan"><div class="plan-item done"><span class="ic s">check_circle</span>Read the header</div><div class="plan-item"><span class="ic s">radio_button_unchecked</span>Write pricing.html</div><div class="plan-item"><span class="ic s">radio_button_unchecked</span>Build and check</div></div>
+      <div class="composer"><textarea rows="1" placeholder="Ask anything"></textarea><div class="tools"><button class="ibtn sm" aria-label="Add"><span class="ic">add</span></button><span class="pill-sel"><span class="ic s">auto_awesome</span>Fast<span class="ic s">expand_more</span></span><span class="grow"></span><button class="ibtn sm" aria-label="Dictate"><span class="ic">mic</span></button><button class="send" aria-label="Send"><span class="ic">arrow_upward</span></button></div></div>
+    </div>
+  </div>
+  <script type="module" src="../js/site.js"></script>
+</body>
+</html>

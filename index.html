@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NDS: Nikit Design System</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shapes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/data.css">
+  <style>
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--sp-10); align-items: center; padding-block: var(--sp-16) var(--sp-12); }
+    .hero-art { display: grid; place-items: center; position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; }
+    .hero-art .big { position: absolute; inset: 6%; background: var(--primary-container); }
+    .hero-art .mid { position: absolute; inset: 24%; background: var(--primary); animation: nds-morph 6.4s var(--ease-io) infinite; }
+    .hero-art .core { position: absolute; width: 22%; aspect-ratio: 1; background: var(--surface); }
+    .hero-art .core.b { top: 6%; right: 8%; width: 16%; background: var(--tertiary-container); } .hero-art .core.c { bottom: 8%; left: 6%; width: 14%; background: var(--secondary-container); }
+    .pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .pal button { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-3); border-radius: var(--r-2xl); background: var(--sc-low); text-align: left; font: 600 14px/20px var(--font); transition: border-radius var(--t-spring) var(--spring), transform .4s var(--spring), background-color .2s; }
+    .pal button[aria-pressed="true"] { background: var(--secondary-container); border-radius: var(--r-4xl); }
+    .pal button:active { transform: scale(.96); }
+    .pal .sw { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3px; height: 56px; } .pal .sw i { border-radius: var(--r-md); } .pal .sw i:first-child { border-radius: var(--r-xl) var(--r-md) var(--r-md) var(--r-xl); } .pal .sw i:last-child { border-radius: var(--r-md) var(--r-xl) var(--r-xl) var(--r-md); }
+    .sh-row { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+    .rules { columns: 2 320px; column-gap: var(--sp-10); } .rules li { break-inside: avoid; padding: var(--sp-2) 0; border-top: 1px solid var(--outline-variant); list-style: none; }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding-top: var(--sp-8); } .hero-art { max-width: 280px; } }
+  </style>
+</head>
+<body data-page="index">
+  <main class="page">
+    <section class="hero">
+      <div class="stack gap-6">
+        <h1 class="hero-title">Nikit Design System</h1>
+        <div class="row wrap">
+          <a class="btn filled lg" href="components.html"><span class="ic">widgets</span>Components</a>
+          <a class="btn tonal lg" href="foundations.html">Foundations</a>
+          <a class="btn outlined lg" href="oro/index.html">Oro app</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="big shape" data-shape="flower"></div>
+        <div class="mid"></div>
+        <div class="core shape" data-shape="cookie"></div>
+        <div class="core b shape" data-shape="sunny"></div>
+        <div class="core c shape" data-shape="clover"></div>
+      </div>
+    </section>
+
+    <section class="stack gap-4" style="margin-bottom:var(--sp-12)">
+      <h2 class="t-headline-s">Palettes</h2>
+      <div class="pal" id="pal"></div>
+    </section>
+
+    <section class="stack gap-4" style="margin-bottom:var(--sp-12)">
+      <h2 class="t-headline-s">Index</h2>
+      <div class="list col-dir" style="margin:0;max-width:none">
+        <a class="row-item" href="foundations.html"><span class="glyph s"><span class="ic">palette</span></span><span class="grow"><span class="title">Foundations</span></span><span class="ic lead">chevron_right</span></a>
+        <a class="row-item" href="components.html"><span class="glyph s"><span class="ic">widgets</span></span><span class="grow"><span class="title">Components</span></span><span class="ic lead">chevron_right</span></a>
+        <a class="row-item" href="templates/index.html"><span class="glyph s"><span class="ic">web</span></span><span class="grow"><span class="title">Templates</span></span><span class="ic lead">chevron_right</span></a>
+        <a class="row-item" href="oro/system.html"><span class="glyph s"><span class="ic">deployed_code</span></span><span class="grow"><span class="title">Oro, as shipped</span></span><span class="ic lead">chevron_right</span></a>
+        <a class="row-item" href="ai.html"><span class="glyph s"><span class="ic">smart_toy</span></span><span class="grow"><span class="title">Agent contract</span></span><span class="ic lead">chevron_right</span></a>
+      </div>
+    </section>
+
+    <section class="stack gap-4" style="margin-bottom:var(--sp-12)">
+      <h2 class="t-headline-s">Shapes</h2>
+      <div class="sh-row" id="shapes"></div>
+    </section>
+
+    <section class="stack gap-4">
+      <h2 class="t-headline-s">Hard rules</h2>
+      <ul class="rules t-body-m">
+        <li>No box shadows</li><li>No emojis</li><li>No gradients</li><li>No live badges</li>
+        <li>No eyebrow labels above headings</li><li>No numbered sections</li>
+        <li>No rings around profile pictures</li><li>Finite radii only</li>
+        <li>Springs, plus reduced motion</li><li>Touch targets 44px</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="js/site.js"></script>
+  <script type="module">
+    const names = { oro: 'Oro', neb: 'M3X', ember: 'Ember', moss: 'Moss', citrus: 'Citrus', rose: 'Rose', teal: 'Teal' };
+    const pal = document.getElementById('pal');
+    pal.innerHTML = Object.entries(names).map(([k, v]) => `<button data-palette-set="${k}" aria-pressed="false"><span class="sw" data-palette="${k}"><i style="background:var(--primary)"></i><i style="background:var(--primary-container)"></i><i style="background:var(--tertiary-container)"></i></span>${v}</button>`).join('');
+    const tint = () => pal.querySelectorAll('.sw').forEach((s) => { s.dataset.theme = document.documentElement.dataset.theme; });
+    document.addEventListener('nds:theme', tint); tint(); NDS.setPalette(document.documentElement.dataset.palette);
+    const shapes = document.getElementById('shapes');
+    ['cookie', 'sunny', 'flower', 'clover', 'burst', 'pebble', 'squircle', 'gem', 'arch'].forEach((s, i) => {
+      const a = document.createElement('span'); a.className = 'avatar xl shape morph'; a.dataset.shape = s; a.dataset.tone = String(i % 3); a.innerHTML = `<span class="ic xl fill">${['star', 'sunny', 'local_florist', 'spa', 'bolt', 'water_drop', 'square', 'diamond', 'landscape'][i]}</span>`; shapes.append(a);
+    });
+  </script>
+</body>
+</html>

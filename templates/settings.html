@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Settings and sign in · NDS templates</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/shapes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/overlay.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/data.css">
+  <style>
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); align-items: start; padding-top: var(--sp-6); }
+    .grp { display: flex; flex-direction: column; gap: var(--sp-4); } @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="templates" data-depth="1">
+  <main class="page"><div class="cols">
+    <div class="grp">
+      <h1 class="t-headline-m">Settings</h1>
+      <div class="list">
+        <div class="row-item"><span class="grow"><span class="title">Dark mode</span><span class="meta">Follow the system</span></span><input type="checkbox" class="switch" data-theme-toggle aria-label="Dark mode"></div>
+        <div class="row-item"><span class="grow"><span class="title">Haptics</span></span><input type="checkbox" class="switch" checked aria-label="Haptics"></div>
+        <div class="row-item"><span class="grow"><span class="title">Notifications</span></span><input type="checkbox" class="switch" checked aria-label="Notifications"></div>
+      </div>
+      <div><div class="label">Density</div><div class="seg" data-single><button data-density-set="comfortable">Comfortable</button><button data-density-set="compact" aria-pressed="true">Compact</button></div></div>
+      <div><div class="label">Palette</div><div class="chips" style="flex-wrap:wrap;overflow:visible"><button class="chip" data-palette-set="oro">Oro</button><button class="chip" data-palette-set="neb">M3X</button><button class="chip" data-palette-set="ember">Ember</button><button class="chip" data-palette-set="moss">Moss</button><button class="chip" data-palette-set="citrus">Citrus</button><button class="chip" data-palette-set="rose">Rose</button><button class="chip" data-palette-set="teal">Teal</button></div></div>
+      <button class="btn danger-tonal" data-open="del" style="align-self:flex-start"><span class="ic">delete</span>Delete account</button>
+    </div>
+    <div class="grp card">
+      <div class="row"><span class="glyph shape" data-shape="cookie"><span class="ic fill">bolt</span></span><h2 class="t-title-l">Sign in</h2></div>
+      <div class="field"><label class="label" for="e">Email</label><input id="e" class="input" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label class="label" for="p">Password</label><input id="p" class="input" type="password"></div>
+      <div class="row"><label class="choice grow"><input type="checkbox" class="check" checked>Remember me</label><a class="btn text sm" href="#">Forgot password</a></div>
+      <button class="btn filled lg block" data-toast="Signed in">Sign in</button>
+      <button class="btn outlined lg block"><span class="ic">mail</span>Continue with Google</button>
+    </div>
+  </div></main>
+  <dialog class="dialog" id="del"><div class="head"><h2>Delete account</h2></div><div class="body"><p class="c-muted">All projects are removed.</p></div><div class="actions"><button class="btn text" data-close>Cancel</button><button class="btn danger" data-close>Delete</button></div></dialog>
+  <script type="module" src="../js/site.js"></script>
+</body>
+</html>

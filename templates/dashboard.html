@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard · NDS templates</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/shapes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/overlay.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/data.css">
+  <style>
+    .shell { display: flex; min-height: calc(100dvh - var(--topbar-h)); }
+    .main { flex: 1; min-width: 0; padding: var(--sp-6) var(--gutter) var(--sp-16); display: flex; flex-direction: column; gap: var(--sp-6); max-width: var(--col-shell); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-3); }
+    .kpi { background: var(--sc-low); border-radius: var(--r-3xl); padding: var(--sp-5); }
+    .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--sp-3); } .panel { background: var(--sc-lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-3xl); padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-4); }
+    @media (max-width: 900px) { .sidebar { display: none; } .two { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="templates" data-depth="1">
+  <div class="shell">
+    <aside class="sidebar" aria-label="Primary">
+      <a href="#" aria-current="page"><span class="ic fill">dashboard</span>Overview</a><a href="#"><span class="ic">folder</span>Projects</a><a href="#"><span class="ic">insights</span>Analytics</a><a href="#"><span class="ic">group</span>Team</a>
+      <div class="group-label">Account</div><a href="#"><span class="ic">tune</span>Settings</a><a href="#"><span class="ic">key</span>Keys</a>
+    </aside>
+    <main class="main">
+      <div class="row"><h1 class="t-headline-m grow">Overview</h1><div class="seg inline" data-single><button aria-pressed="true">7 days</button><button aria-pressed="false">30 days</button><button aria-pressed="false">90 days</button></div><button class="btn filled"><span class="ic">add</span>New project</button></div>
+      <div class="kpis">
+        <div class="kpi stat"><span class="k">Visitors</span><span class="v">2,481</span><span class="delta"><span class="ic">trending_up</span>12%</span></div>
+        <div class="kpi stat"><span class="k">Publishes</span><span class="v">38</span><span class="delta"><span class="ic">trending_up</span>4%</span></div>
+        <div class="kpi stat"><span class="k">Build time</span><span class="v">1.8s</span><span class="delta down"><span class="ic">trending_down</span>9%</span></div>
+        <div class="kpi stat"><span class="k">Errors</span><span class="v">3</span><span class="delta down"><span class="ic">trending_down</span>40%</span></div>
+      </div>
+      <div class="two">
+        <div class="panel"><div class="row"><b class="t-title-m grow">Visitors</b><div class="legend"><span><i style="--c:var(--viz-1)"></i>Web</span><span><i style="--c:var(--viz-2)"></i>App</span></div></div>
+          <div class="bars"><div><i style="--h:40%;--c:var(--viz-1)"></i>Mon</div><div><i style="--h:58%;--c:var(--viz-1)"></i>Tue</div><div><i style="--h:52%;--c:var(--viz-1)"></i>Wed</div><div><i style="--h:88%;--c:var(--viz-1)"></i>Thu</div><div><i style="--h:70%;--c:var(--viz-1)"></i>Fri</div><div><i style="--h:34%;--c:var(--viz-2)"></i>Sat</div><div><i style="--h:28%;--c:var(--viz-2)"></i>Sun</div></div></div>
+        <div class="panel"><b class="t-title-m">Activity</b><div class="timeline"><div class="tl"><span class="dot ok"></span><div><div class="t">portfolio published</div><div class="m">2 minutes ago</div></div></div><div class="tl"><span class="dot"></span><div><div class="t">docs checkpoint saved</div><div class="m">1 hour ago</div></div></div><div class="tl"><span class="dot err"></span><div><div class="t">dashboard build failed</div><div class="m">Yesterday</div></div></div></div></div>
+      </div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Project</th><th>Owner</th><th class="num">Views</th><th>Status</th></tr></thead><tbody>
+        <tr><td><b>portfolio</b></td><td><span class="row gap-2"><span class="avatar s" data-avatar="Nikit Hamal"></span>Nikit</span></td><td class="num">1,204</td><td><span class="tag ok">Published</span></td></tr>
+        <tr><td><b>docs</b></td><td><span class="row gap-2"><span class="avatar s" data-avatar="Asha Gurung"></span>Asha</span></td><td class="num">688</td><td><span class="tag caution">Draft</span></td></tr>
+        <tr><td><b>dashboard</b></td><td><span class="row gap-2"><span class="avatar s" data-avatar="Bikash"></span>Bikash</span></td><td class="num">412</td><td><span class="tag fail">Failed</span></td></tr></tbody></table></div>
+    </main>
+  </div>
+  <script type="module" src="../js/site.js"></script>
+</body>
+</html>

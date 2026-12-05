@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Landing · NDS templates</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/shapes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/overlay.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/data.css">
+  <style>
+    .l-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--sp-12); align-items: center; padding-block: var(--sp-16) var(--sp-20); }
+    .l-phone { width: 300px; height: 600px; justify-self: center; border-radius: 44px; background: var(--surface); border: 1px solid var(--outline-variant); display: flex; flex-direction: column; overflow: hidden; padding: var(--sp-4); gap: var(--sp-3); }
+    .l-split { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); }
+    .band { background: var(--sc-low); border-radius: var(--r-5xl); padding: var(--sp-12) var(--sp-8); }
+    .cta { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--sp-6); padding-block: var(--sp-20); }
+    @media (max-width: 860px) { .l-hero, .l-split { grid-template-columns: 1fr; } .l-hero { padding-top: var(--sp-8); } .band { padding: var(--sp-8) var(--sp-5); border-radius: var(--r-4xl); } }
+  </style>
+</head>
+<body data-page="templates" data-depth="1">
+  <main class="page">
+    <section class="l-hero">
+      <div class="stack gap-6">
+        <h1 class="hero-title">Build websites from your phone</h1>
+        <p class="t-body-l c-muted" style="max-width:44ch">Describe a page, watch the agent write it, preview it live and publish.</p>
+        <div class="row wrap"><a class="btn filled lg" href="#start">Get the app</a><a class="btn tonal lg" href="#how">See how it works</a></div>
+      </div>
+      <div class="l-phone" aria-hidden="true">
+        <div class="row"><span class="glyph s shape" data-shape="cookie"><span class="ic fill">bolt</span></span><b class="t-title-m">portfolio</b></div>
+        <div class="chat" style="flex:1;gap:var(--sp-3)">
+          <div class="bubble">Make the hero bigger</div>
+          <div class="reply"><div class="tool"><span class="ic">edit</span><span class="verb">Edited</span><span class="subj">index.html</span></div><div class="tool running"><span class="ic">visibility</span><span class="verb">Previewing</span></div></div>
+        </div>
+        <div class="composer"><textarea rows="1" placeholder="Ask anything"></textarea><div class="tools"><span class="grow"></span><span class="send"><span class="ic">arrow_upward</span></span></div></div>
+      </div>
+    </section>
+    <section class="band" id="how">
+      <div class="l-split">
+        <div class="feature"><span class="glyph shape" data-shape="squircle"><span class="ic">chat</span></span><h3>Talk to the agent</h3><p>Plain sentences become files, with every step visible as it happens.</p></div>
+        <div class="feature"><span class="glyph shape" data-shape="cookie"><span class="ic">visibility</span></span><h3>Preview on any width</h3><p>Phone, tablet and desktop presets render the real page.</p></div>
+        <div class="feature"><span class="glyph shape" data-shape="flower"><span class="ic">history</span></span><h3>Undo any run</h3><p>Every run is a checkpoint you can restore file by file.</p></div>
+      </div>
+    </section>
+    <section class="section col-detail" id="faq">
+      <h2 class="section-title" style="margin-bottom:var(--sp-6)">Questions</h2>
+      <div class="accordion"><details open><summary>Does it work offline</summary><div>Editing and preview do. The agent needs a connection.</div></details><details><summary>Where do projects live</summary><div>On your device, in plain folders.</div></details><details><summary>Can I export</summary><div>Yes, as a zip or straight to a repository.</div></details></div>
+    </section>
+    <section class="cta" id="start"><h2 class="section-title">Start a project</h2><a class="btn filled lg" href="#">Get the app</a></section>
+  </main>
+  <script type="module" src="../js/site.js"></script>
+</body>
+</html>

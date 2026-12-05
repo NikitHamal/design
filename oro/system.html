@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oro design system · NDS</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { background: var(--surface); color: var(--on-surface); font-family: var(--font); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--lg) 96px; }
+    .bar { height: 64px; display: flex; align-items: center; gap: var(--sm); max-width: 1040px; margin: 0 auto; padding: 0 var(--lg); }
+    .bar .grow { flex: 1; } .bar a { color: inherit; text-decoration: none; }
+    h2 { font: 600 22px/28px var(--font); margin: 48px 0 16px; }
+    .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .sw div { padding: 12px; border-radius: var(--r-medium); min-height: 76px; display: flex; flex-direction: column; justify-content: space-between; font: 500 12px/16px var(--font); }
+    .sw code { font: 400 11px var(--mono); opacity: .8; }
+    .demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; border-radius: var(--r-large); background: var(--sc-low); }
+    .demo .field { width: 280px; } .demo .seg { width: 320px; }
+    .mascot { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .rad { display: flex; gap: 12px; flex-wrap: wrap; } .rad div { width: 88px; height: 88px; background: var(--sc-high); display: grid; place-items: center; font: 500 12px var(--font); }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="bar"><a href="../index.html" class="iconbtn" aria-label="Back to NDS"><span class="ic">arrow_back</span></a><span class="t-title-l grow">Oro</span><a class="btn tonal" href="index.html">Open app replica</a><button class="btn outlined" id="mode">Dark</button></div>
+  <main class="wrap">
+    <h2>Colour</h2>
+    <div class="sw" id="sw"></div>
+    <h2>Type</h2>
+    <div id="types"></div>
+    <h2>Corners</h2>
+    <div class="rad" id="rad"></div>
+    <h2>Buttons</h2>
+    <div class="demo"><button class="btn filled">Filled</button><button class="btn tonal">Tonal</button><button class="btn outlined">Outlined</button><button class="btn text">Text</button><button class="btn danger">Danger</button><button class="iconbtn"><span class="ic">more_vert</span></button></div>
+    <h2>Controls</h2>
+    <div class="demo">
+      <div class="seg"><button class="on">Leashed</button><button>Unleashed</button></div>
+      <div class="chips"><span class="chip on">All</span><span class="chip">Recent</span><span class="chip">Shared</span></div>
+      <div class="switch on"></div><div class="switch"></div>
+      <div class="field"><input placeholder="Project name"><label>Name</label></div>
+    </div>
+    <h2>Cards and rows</h2>
+    <div class="demo" style="flex-direction:column;align-items:stretch">
+      <div class="card tap"><div class="row"><span class="avatar ready shape-1">P</span><div class="grow"><div class="t-title-s-e">portfolio</div><div class="t-body-s muted">Edited 2 minutes ago</div></div><span class="ic muted">chevron_right</span></div></div>
+      <div class="card tap"><div class="row"><span class="avatar shape-4">D</span><div class="grow"><div class="t-title-s-e">dashboard</div><div class="t-body-s muted">Edited yesterday</div></div></div></div>
+    </div>
+    <h2>Avatar shapes</h2>
+    <div class="demo"><span class="avatar ready shape-0">A</span><span class="avatar ready shape-1">B</span><span class="avatar ready shape-2">C</span><span class="avatar ready shape-3">D</span><span class="avatar ready shape-4">E</span><span class="avatar ready shape-5">F</span></div>
+    <h2>Bottom sheet and snackbar</h2>
+    <div class="demo" style="position:relative;height:300px;overflow:hidden;--sheet-bg:var(--sc-low)"><div class="sheet open" style="position:absolute"><div class="handle"></div><div class="body"><div class="sheet-head"><span class="sheet-mark"><span class="ic">tune</span></span><span class="t-title-l grow">Chat settings</span></div><button class="action"><span class="ic">history</span>Restore files</button></div></div></div>
+  </main>
+  <script type="module">
+    const q = (s) => document.querySelector(s);
+    const pairs = [['primary','on-primary'],['primary-container','on-primary-container'],['secondary-container','on-secondary-container'],['error','on-error'],['error-container','on-error-container'],['surface','on-surface'],['sc-low','on-surface'],['sc','on-surface'],['sc-high','on-surface'],['sc-highest','on-surface'],['inverse-surface','inverse-on-surface'],['surface-variant','on-surface-variant']];
+    const draw = () => { const cs = getComputedStyle(document.body); q('#sw').innerHTML = pairs.map(([f,o]) => `<div style="background:var(--${f});color:var(--${o});${f==='surface'||f==='sc-low'?'border:1px solid var(--outline-variant)':''}"><b>${f}</b><code>${cs.getPropertyValue('--'+f).trim()}</code></div>`).join(''); };
+    draw();
+    q('#mode').onclick = () => { const d = document.body.dataset.theme === 'dark' ? 'light' : 'dark'; document.body.dataset.theme = d; q('#mode').textContent = d === 'dark' ? 'Light' : 'Dark'; draw(); };
+    const t = [['display-s','36 / 44'],['headline-s','24 / 32'],['title-l','22 / 28'],['title-m','16 / 24'],['title-s','14 / 20'],['body-l','16 / 24'],['body-m','14 / 20'],['body-s','12 / 16'],['label-l','14 / 20'],['label-m','12 / 16'],['label-s-e','11 / 16']];
+    q('#types').innerHTML = t.map(([k,m]) => `<div style="display:flex;gap:16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--outline-variant)"><code class="mono muted" style="width:150px;font-size:12px">t-${k} ${m}</code><span class="t-${k}">Orobi builds the page</span></div>`).join('');
+    q('#rad').innerHTML = [['tiny',4],['small',8],['medium',12],['large',16],['xlarge',24],['xxl',28]].map(([k,v]) => `<div style="border-radius:var(--r-${k})">${k} ${v}</div>`).join('');
+  </script>
+</body>
+</html>

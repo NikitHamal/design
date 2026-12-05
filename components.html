@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Components · NDS</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shapes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/data.css">
+  <style>
+    .layout { display: grid; grid-template-columns: 200px 1fr; gap: var(--sp-8); align-items: start; }
+    .toc { position: sticky; top: calc(var(--topbar-h) + var(--sp-4)); display: flex; flex-direction: column; gap: 2px; }
+    .toc a { padding: 8px 14px; border-radius: var(--r-xl); font: 500 14px/20px var(--font); color: var(--on-surface-variant); transition: background-color .2s, color .2s; } .toc a:hover { background: var(--sc-low); color: var(--on-surface); }
+    section.c { padding-block: var(--sp-6) var(--sp-8); scroll-margin-top: var(--topbar-h); }
+    section.c > h2 { font: 600 28px/36px var(--font); letter-spacing: -.02em; margin-bottom: var(--sp-4); }
+    .demo { background: var(--sc-lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-3xl); padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-5); }
+    .demo + .demo { margin-top: var(--sp-3); }
+    .demo > h3 { font: 600 12px/16px var(--font); color: var(--on-surface-variant); letter-spacing: .3px; }
+    .demo .wide { max-width: 420px; width: 100%; }
+    .phone { width: 340px; max-width: 100%; height: 560px; border-radius: var(--r-5xl); border: 1px solid var(--outline-variant); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .phone .topbar, .phone .bottom-nav { position: static; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } .demo { padding: var(--sp-4); } }
+  </style>
+</head>
+<body data-page="components">
+  <main class="page">
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">
+        <a href="#actions">Actions</a><a href="#selection">Selection</a><a href="#inputs">Inputs</a><a href="#lists">Lists</a><a href="#identity">Identity</a><a href="#feedback">Feedback</a><a href="#overlays">Overlays</a><a href="#navigation">Navigation</a><a href="#data">Data</a><a href="#agent">Agent UI</a>
+      </nav>
+      <div>
+
+        <section class="c" id="actions">
+          <h2>Actions</h2>
+          <div class="demo">
+            <h3>Button</h3>
+            <div class="row wrap">
+              <button class="btn filled">Filled</button><button class="btn tonal">Tonal</button><button class="btn outlined">Outlined</button><button class="btn text">Text</button><button class="btn danger">Delete</button><button class="btn filled" disabled>Disabled</button>
+            </div>
+            <div class="row wrap">
+              <button class="btn filled sm">Small</button><button class="btn filled"><span class="ic">add</span>Icon</button><button class="btn tonal lg"><span class="ic">rocket_launch</span>Large</button><button class="btn filled loading">Saving</button><button class="btn outlined" data-toggle aria-pressed="false">Toggle</button>
+            </div>
+            <h3>Icon button and connected group</h3>
+            <div class="row wrap">
+              <button class="ibtn" aria-label="Search"><span class="ic">search</span></button><button class="ibtn filled" aria-label="Send"><span class="ic">send</span></button><button class="ibtn tonal" aria-label="Edit"><span class="ic">edit</span></button><button class="ibtn outlined" aria-label="Share"><span class="ic">share</span></button>
+              <button class="ibtn tonal shape-cookie" aria-label="Favorite" data-toggle aria-pressed="false"><span class="ic tog">favorite</span></button>
+              <div class="group" data-single><button class="btn" aria-pressed="true">Day</button><button class="btn" aria-pressed="false">Week</button><button class="btn" aria-pressed="false">Month</button></div>
+            </div>
+            <h3>Floating action</h3>
+            <div class="row wrap"><button class="fab sm"><span class="ic">add</span></button><button class="fab"><span class="ic">edit</span></button><button class="fab"><span class="ic">add</span>New project</button><button class="fab filled lg" aria-label="Add"><span class="ic">add</span></button></div>
+          </div>
+        </section>
+
+        <section class="c" id="selection">
+          <h2>Selection</h2>
+          <div class="demo">
+            <h3>Chips</h3>
+            <div class="chips" data-single><button class="chip on" aria-pressed="true"><span class="ic">check</span>All</button><button class="chip" aria-pressed="false">Landing</button><button class="chip" aria-pressed="false">Dashboard</button><button class="chip" aria-pressed="false">Docs</button><button class="chip" aria-pressed="false"><span class="ic">add</span>Custom</button></div>
+            <h3>Segmented picker</h3>
+            <div class="seg wide" data-single><button aria-pressed="true">Leashed</button><button aria-pressed="false">Unleashed</button></div>
+            <div class="seg wide" data-single><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button><button aria-pressed="false">System</button></div>
+            <h3>Segmented switch with sliding indicator</h3>
+            <div class="switcher" data-single><button aria-selected="true">Monthly</button><button aria-selected="false">Yearly</button><span class="ind"></span></div>
+            <h3>Switch, checkbox, radio, option card</h3>
+            <div class="row wrap gap-6">
+              <label class="choice"><input type="checkbox" class="switch" checked>Notifications</label>
+              <label class="choice"><input type="checkbox" class="check" checked>Remember me</label>
+              <label class="choice"><input type="checkbox" class="check" id="ind">Indeterminate</label>
+              <label class="choice"><input type="radio" name="r" class="radio" checked>One</label><label class="choice"><input type="radio" name="r" class="radio">Two</label>
+            </div>
+            <div class="stack gap-2 wide"><label class="opt"><input type="radio" name="o" class="radio" checked><span class="grow"><span class="title t-title-s">Phone</span></span><span class="ic">smartphone</span></label><label class="opt"><input type="radio" name="o" class="radio"><span class="grow"><span class="title t-title-s">Desktop</span></span><span class="ic">desktop_windows</span></label></div>
+            <h3>Slider</h3>
+            <input type="range" class="slider wide" min="0" max="100" value="62" aria-label="Volume">
+          </div>
+        </section>
+
+        <section class="c" id="inputs">
+          <h2>Inputs</h2>
+          <div class="demo">
+            <div class="form wide">
+              <div class="field"><label class="label" for="f1">Project name</label><input id="f1" class="input" placeholder="my-portfolio"></div>
+              <div class="field"><label class="label" for="f2">Email</label><input id="f2" class="input" aria-invalid="true" value="nikit@"><div class="error-text">Enter a full email address</div></div>
+              <div class="field"><label class="label" for="f3">Framework</label><select id="f3" class="select"><option>React</option><option>Vue</option><option>Plain HTML</option></select></div>
+              <div class="field"><label class="label" for="f4">Notes <span class="opt-mark">optional</span></label><textarea id="f4" class="textarea" placeholder="Anything the agent should know"></textarea></div>
+              <div class="field adorn"><span class="ic">key</span><input class="input" type="password" value="secret" aria-label="Token"><button class="ibtn sm" aria-label="Show"><span class="ic">visibility</span></button></div>
+            </div>
+            <div class="search wide"><span class="ic">search</span><input placeholder="Search projects" aria-label="Search"></div>
+            <div class="cmd-field wide"><input placeholder="Name your project" aria-label="Project name"><button class="go" aria-label="Create"><span class="ic">arrow_upward</span></button></div>
+            <div class="otp"><input maxlength="1" value="4"><input maxlength="1" value="8"><input maxlength="1"><input maxlength="1"></div>
+            <div class="composer wide"><textarea rows="1" placeholder="Ask anything"></textarea><div class="tools"><button class="ibtn sm" aria-label="Add"><span class="ic">add</span></button><span class="pill-sel"><span class="ic s">auto_awesome</span>Fast model<span class="ic s">expand_more</span></span><span class="grow"></span><button class="ibtn sm" aria-label="Dictate"><span class="ic">mic</span></button><button class="send" aria-label="Send"><span class="ic">arrow_upward</span></button></div></div>
+          </div>
+        </section>
+
+        <section class="c" id="lists">
+          <h2>Lists</h2>
+          <div class="demo">
+            <div class="list wide">
+              <button class="row-item"><span class="glyph s"><span class="ic">folder</span></span><span class="grow"><span class="title one">portfolio-site</span><span class="meta one">Edited 2 minutes ago</span></span><span class="ic lead">chevron_right</span></button>
+              <button class="row-item on" aria-current="true"><span class="glyph s"><span class="ic">folder</span></span><span class="grow"><span class="title one">dashboard</span><span class="meta one">Edited yesterday</span></span><span class="count">12</span></button>
+              <button class="row-item"><span class="glyph s"><span class="ic">folder</span></span><span class="grow"><span class="title one">docs</span><span class="meta one">Edited last week</span></span><span class="ic lead">chevron_right</span></button>
+            </div>
+            <div class="list gapped wide">
+              <div class="row-item"><span class="grow"><span class="title">Dark mode</span><span class="meta">Follow the system</span></span><input type="checkbox" class="switch" checked aria-label="Dark mode"></div>
+              <div class="row-item"><span class="grow"><span class="title">Haptics</span></span><input type="checkbox" class="switch" aria-label="Haptics"></div>
+            </div>
+            <div class="accordion wide"><details open><summary>What is a role pair</summary><div>A fill and its label, always from the same pair.</div></details><details><summary>Why no shadows</summary><div>Tone, hairline and shape separate surfaces.</div></details><details><summary>Why finite radii</summary><div>Rounded values morph smoothly into one another.</div></details></div>
+          </div>
+        </section>
+
+        <section class="c" id="identity">
+          <h2>Identity</h2>
+          <div class="demo">
+            <h3>Avatars take a shape and tone from a hash of the name</h3>
+            <div class="row wrap gap-4"><span data-avatar="Asha Gurung"></span><span data-avatar="Nikit Hamal"></span><span data-avatar="Bikash"></span><span data-avatar="Priya Sharma"></span><span data-avatar="Orobi"></span><span data-avatar="Sam"></span><span data-avatar="Tenzin"></span></div>
+            <div class="avatar-stack"><span class="avatar s" data-avatar="Asha"></span><span class="avatar s" data-avatar="Nikit"></span><span class="avatar s" data-avatar="Bikash"></span></div>
+            <h3>Verified mark has no fill. Tags keep tonal fills.</h3>
+            <div class="row wrap"><b class="t-title-m">Asha Gurung <span class="ic verified">verified</span></b><span class="tag best"><span class="ic">check</span>Best</span><span class="tag">Neutral</span><span class="tag caution">Caution</span><span class="tag fail">Failing</span><span class="tag ok">Passed</span><span class="count">128</span><span class="badge">3</span><span class="kbd">Ctrl</span><span class="kbd">K</span></div>
+            <h3>Glyph tiles and loader</h3>
+            <div class="row wrap gap-4"><span class="glyph"><span class="ic">bolt</span></span><span class="glyph l shape" data-shape="squircle"><span class="ic l">rocket_launch</span></span><span class="loader"></span><span class="loader l"></span></div>
+          </div>
+        </section>
+
+        <section class="c" id="feedback">
+          <h2>Feedback</h2>
+          <div class="demo">
+            <div class="stack gap-3 wide"><div class="alert"><span class="ic">error</span>Enter your date of birth</div><div class="alert info"><span class="ic">info</span>Saved to this device</div><div class="alert ok"><span class="ic">check_circle</span>Published</div><div class="alert warn"><span class="ic">warning</span>Quota at 90%</div></div>
+            <div class="stack gap-3 wide"><div class="row"><span class="t-label-l grow">Uploading</span><span class="t-label-m c-muted t-num">12 of 40</span></div><div class="bar"><i style="--p:30%"></i></div><div class="bar thin"><i style="--p:65%"></i></div><div class="steps"><i class="done"></i><i class="cur"></i><i></i><i></i></div></div>
+            <div class="empty wide"><span class="ic">inbox</span><p class="t-body-m">No projects yet</p><button class="btn tonal">New project</button></div>
+            <div class="stack gap-2 wide"><div class="skeleton" style="height:16px;width:60%"></div><div class="skeleton" style="height:12px"></div><div class="skeleton" style="height:12px;width:80%"></div></div>
+            <div class="row wrap"><button class="btn tonal" data-toast="Project saved" data-toast-action="Undo">Snackbar</button><button class="btn outlined" data-tip="Copy link"><span class="ic">link</span>Tooltip</button></div>
+          </div>
+        </section>
+
+        <section class="c" id="overlays">
+          <h2>Overlays</h2>
+          <div class="demo">
+            <div class="row wrap"><button class="btn tonal" data-open="dlg">Dialog</button><button class="btn tonal" data-open="sht">Bottom sheet</button><button class="btn tonal" data-menu="mnu"><span class="ic">more_vert</span>Menu</button></div>
+          </div>
+          <dialog class="dialog" id="dlg"><div class="head"><h2>Delete project</h2><button class="ibtn" data-close aria-label="Close"><span class="ic">close</span></button></div><div class="body"><p class="c-muted">portfolio-site and its history will be removed.</p></div><div class="actions"><button class="btn text" data-close>Cancel</button><button class="btn danger" data-close>Delete</button></div></dialog>
+          <dialog class="sheet" id="sht"><div class="handle"></div><div class="head"><h2>Share</h2></div><div class="body"><button class="action" data-close><span class="ic">link</span>Copy link</button><button class="action" data-close><span class="ic">download</span>Export zip</button><button class="action destructive" data-close><span class="ic">delete</span>Delete</button></div></dialog>
+          <div class="menu" id="mnu" popover><button class="menu-item"><span class="ic">edit</span>Rename</button><button class="menu-item"><span class="ic">content_copy</span>Duplicate<span class="kbd">D</span></button><hr><button class="menu-item destructive"><span class="ic">delete</span>Delete</button></div>
+        </section>
+
+        <section class="c" id="navigation">
+          <h2>Navigation</h2>
+          <div class="demo">
+            <h3>Top bar, bottom nav</h3>
+            <div class="phone">
+              <header class="topbar"><button class="ibtn" aria-label="Back"><span class="ic">arrow_back</span></button><span class="title">Projects</span><button class="ibtn" aria-label="Search"><span class="ic">search</span></button><button class="ibtn" aria-label="More"><span class="ic">more_vert</span></button></header>
+              <div class="stack gap-3" style="padding:var(--sp-2) var(--sp-4);flex:1;overflow:auto"><div class="chips" data-single><button class="chip solid on" aria-pressed="true">All</button><button class="chip solid" aria-pressed="false">Recent</button><button class="chip solid" aria-pressed="false">Shared</button></div><div class="list"><div class="row-item"><span class="glyph s"><span class="ic">web</span></span><span class="grow"><span class="title">Landing</span><span class="meta">Today</span></span></div><div class="row-item"><span class="glyph s"><span class="ic">dashboard</span></span><span class="grow"><span class="title">Dashboard</span><span class="meta">Yesterday</span></span></div></div></div>
+              <nav class="bottom-nav" data-single><button class="nav-item" aria-current="page"><span class="pill"><span class="ic tog fill">home</span></span>Home</button><button class="nav-item"><span class="pill"><span class="ic">folder</span></span>Files</button><button class="nav-item"><span class="pill"><span class="ic">chat</span></span>Chat</button><button class="nav-item"><span class="pill"><span class="ic">person</span></span>You</button></nav>
+            </div>
+            <h3>Underline tabs for search scopes, breadcrumbs, pager</h3>
+            <div class="tabs wide" role="tablist"><button class="tab" role="tab" aria-selected="true">All</button><button class="tab" role="tab" aria-selected="false">Questions</button><button class="tab" role="tab" aria-selected="false">People</button></div>
+            <div class="crumbs"><a href="#">Projects</a><span class="ic">chevron_right</span><a href="#">portfolio</a><span class="ic">chevron_right</span><span aria-current="page">index.html</span></div>
+            <div class="pager"><button aria-label="Previous"><span class="ic">chevron_left</span></button><button>1</button><button aria-current="page">2</button><button>3</button><button aria-label="Next"><span class="ic">chevron_right</span></button></div>
+            <div class="stepper wide"><div class="step done"><span class="n"><span class="ic s">check</span></span><span class="t">Account</span></div><div class="step cur"><span class="n">2</span><span class="t">Project</span></div><div class="step"><span class="n">3</span><span class="t">Publish</span></div></div>
+          </div>
+        </section>
+
+        <section class="c" id="data">
+          <h2>Data</h2>
+          <div class="demo">
+            <div class="row wrap gap-8"><div class="stat"><span class="v">2,481</span><span class="k">Visitors</span><span class="delta"><span class="ic">trending_up</span>12%</span></div><div class="stat"><span class="v">64%</span><span class="k">Bounce rate</span><span class="delta down"><span class="ic">trending_down</span>3%</span></div></div>
+            <div class="bars wide"><div><i style="--h:40%;--c:var(--viz-1)"></i>Mon</div><div><i style="--h:65%;--c:var(--viz-2)"></i>Tue</div><div><i style="--h:50%;--c:var(--viz-3)"></i>Wed</div><div><i style="--h:90%;--c:var(--viz-4)"></i>Thu</div><div><i style="--h:72%;--c:var(--viz-5)"></i>Fri</div><div><i style="--h:30%;--c:var(--viz-6)"></i>Sat</div></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th>Page</th><th class="num">Views</th><th>Status</th></tr></thead><tbody><tr><td>/index</td><td class="num">1,204</td><td><span class="tag ok">Live</span></td></tr><tr><td>/pricing</td><td class="num">688</td><td><span class="tag caution">Review</span></td></tr><tr><td>/docs</td><td class="num">412</td><td><span class="tag fail">Broken</span></td></tr></tbody></table></div>
+            <div class="code wide"><div class="bar-top"><span class="ic s">code</span><span class="grow">tokens.css</span><button class="ibtn sm" data-copy=":root { --primary: #151515; }" aria-label="Copy"><span class="ic s">content_copy</span></button></div><pre><span class="tk-c">/* role pair */</span>
+<span class="tk-f">.btn</span> { <span class="tk-k">background</span>: <span class="tk-f">var</span>(--primary); <span class="tk-k">border-radius</span>: <span class="tk-n">28px</span>; }</pre></div>
+            <div class="diff wide"><div>.card {</div><div class="del">border-radius: 16px;</div><div class="add">border-radius: 28px;</div><div>}</div></div>
+            <div class="timeline wide"><div class="tl"><span class="dot"></span><div><div class="t">Published</div><div class="m">2 minutes ago</div></div></div><div class="tl"><span class="dot idle"></span><div><div class="t">Checkpoint saved</div><div class="m">Yesterday</div></div></div></div>
+          </div>
+        </section>
+
+        <section class="c" id="agent">
+          <h2>Agent UI</h2>
+          <div class="demo">
+            <div class="chat wide">
+              <div class="bubble">Add a pricing page</div>
+              <div class="reply"><p>I will add a pricing section and link it from the header.</p>
+                <div class="think">Checking the existing nav before editing.</div>
+                <div class="tool"><span class="ic">description</span><span class="verb">Read</span><span class="subj">index.html</span><span class="meta">42 lines</span></div>
+                <div class="tool"><span class="ic">edit</span><span class="verb">Edited</span><span class="subj">pricing.html</span><span class="meta"><span class="plus">+86</span> <span class="minus">-0</span></span></div>
+                <div class="tool running"><span class="ic">terminal</span><span class="verb">Running</span><span class="subj">npm run build</span></div>
+              </div>
+              <div class="plan"><div class="plan-item done"><span class="ic s">check_circle</span>Read the header</div><div class="plan-item"><span class="ic s">radio_button_unchecked</span>Write pricing.html</div></div>
+              <div class="ask"><div class="steps"><i class="cur"></i><i></i></div><b class="t-title-s">Which plans?</b><label class="opt"><input type="checkbox" class="check" checked>Free and Pro</label><label class="opt"><input type="checkbox" class="check">Free, Pro and Team</label></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/site.js"></script>
+  <script>document.getElementById('ind').indeterminate = true;</script>
+</body>
+</html>

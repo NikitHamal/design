@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Foundations · NDS</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shapes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/data.css">
+  <style>
+    .layout { display: grid; grid-template-columns: 220px 1fr; gap: var(--sp-8); align-items: start; }
+    .toc { position: sticky; top: calc(var(--topbar-h) + var(--sp-4)); display: flex; flex-direction: column; gap: 2px; }
+    .toc a { padding: 8px 14px; border-radius: var(--r-xl); font: 500 14px/20px var(--font); color: var(--on-surface-variant); transition: background-color .2s, color .2s; } .toc a:hover { background: var(--sc-low); color: var(--on-surface); }
+    section.f { padding-block: var(--sp-8); border-top: 1px solid var(--outline-variant); scroll-margin-top: var(--topbar-h); } section.f:first-of-type { border-top: 0; padding-top: 0; }
+    section.f > h2 { font: 600 28px/36px var(--font); letter-spacing: -.02em; margin-bottom: var(--sp-6); }
+    h3.sub { font: 600 14px/20px var(--font); color: var(--on-surface-variant); margin: var(--sp-6) 0 var(--sp-3); }
+    .roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 3px; }
+    .role { padding: var(--sp-3); min-height: 84px; display: flex; flex-direction: column; justify-content: space-between; border-radius: var(--r-sm); text-align: left; font: 500 12px/16px var(--font); cursor: pointer; transition: transform .4s var(--spring), border-radius var(--t-spring) var(--spring); } .role:hover { border-radius: var(--r-2xl); } .role:active { transform: scale(.97); }
+    .role b { font-weight: 600; } .role code { font: 400 11px/14px var(--mono); opacity: .85; }
+    .roles .role:first-child { border-radius: var(--r-2xl) var(--r-sm) var(--r-sm) var(--r-sm); }
+    .type-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--sp-4); align-items: baseline; padding: var(--sp-3) 0; border-top: 1px solid var(--outline-variant); } .type-row small { font: 400 12px/16px var(--mono); color: var(--on-surface-variant); }
+    .scale { display: flex; flex-direction: column; gap: var(--sp-2); } .scale .s { display: flex; align-items: center; gap: var(--sp-4); font: 400 12px/16px var(--mono); color: var(--on-surface-variant); } .scale .s i { display: block; height: 16px; background: var(--primary); border-radius: 4px; } .scale .s span { width: 80px; }
+    .radii { display: flex; flex-wrap: wrap; gap: var(--sp-4); } .radii > div { width: 96px; height: 96px; background: var(--primary-container); color: var(--on-primary-container); display: grid; place-items: center; font: 600 12px/16px var(--font); text-align: center; }
+    .shapes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-4); } .shapes-grid > div { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); font: 500 12px/16px var(--font); color: var(--on-surface-variant); }
+    .springs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4); } .track { height: 56px; border-radius: var(--r-xl); background: var(--sc-low); position: relative; padding: 8px; } .ball { width: 40px; height: 40px; background: var(--primary); border-radius: 50%; position: absolute; left: 8px; top: 8px; }
+    .track.go .ball { transform: translateX(calc(var(--w) - 56px)); }
+    .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: var(--sp-2); } .icons button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--sp-3) 4px; border-radius: var(--r-lg); font: 400 11px/14px var(--font); color: var(--on-surface-variant); transition: background-color .2s, border-radius var(--t-spring) var(--spring); } .icons button:hover { background: var(--sc-high); border-radius: var(--r-2xl); } .icons .ic { font-size: 28px; color: var(--on-surface); }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } .type-row { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body data-page="foundations">
+  <main class="page">
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">
+        <a href="#color">Color</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#space">Space</a><a href="#motion">Motion</a><a href="#icons">Icons</a>
+      </nav>
+      <div>
+        <section class="f" id="color">
+          <h2>Color</h2>
+          <div class="row wrap gap-2" id="pal-switch"></div>
+          <div id="roles"></div>
+        </section>
+
+        <section class="f" id="type">
+          <h2>Type</h2>
+          <div class="row gap-6 wrap" style="margin-bottom:var(--sp-4)">
+            <div class="t-display-m">Aa</div><div class="stack gap-1"><b class="t-title-l">Poppins</b><span class="t-body-m c-muted">400 500 600 700</span></div>
+            <div class="t-code" style="font-size:45px;line-height:52px">Aa</div><div class="stack gap-1"><b class="t-title-l">JetBrains Mono</b><span class="t-body-m c-muted">Code and values</span></div>
+          </div>
+          <div id="types"></div>
+        </section>
+
+        <section class="f" id="shape">
+          <h2>Shape</h2>
+          <h3 class="sub">Corner scale, finite. A pill is 28px.</h3>
+          <div class="radii" id="radii"></div>
+          <h3 class="sub">Connected group: outer ends large, inner corners 6px</h3>
+          <div class="stack gap-3"><div class="seg inline" data-single><button aria-pressed="true">Day</button><button aria-pressed="false">Week</button><button aria-pressed="false">Month</button></div>
+          <div class="list" style="max-width:420px"><div class="row-item"><span class="title">First</span></div><div class="row-item"><span class="title">Middle</span></div><div class="row-item"><span class="title">Last</span></div></div></div>
+          <h3 class="sub">Expressive silhouettes. Same point count, so any two morph. Hover.</h3>
+          <div class="shapes-grid" id="shapes"></div>
+        </section>
+
+        <section class="f" id="space">
+          <h2>Space</h2>
+          <div class="scale" id="spaces"></div>
+          <p class="t-body-m c-muted" style="margin-top:var(--sp-4)">Gutters 16 on phone, 24 above 768. Columns 640, 760, 1040, 1280.</p>
+        </section>
+
+        <section class="f" id="motion">
+          <h2>Motion</h2>
+          <div class="springs" id="springs"></div>
+          <div class="row gap-3" style="margin-top:var(--sp-4)"><button class="btn tonal" id="play"><span class="ic">play_arrow</span>Play</button></div>
+        </section>
+
+        <section class="f" id="icons">
+          <h2>Icons</h2>
+          <div class="row wrap gap-2" style="margin-bottom:var(--sp-4)"><span class="t-body-m c-muted">Material Symbols Rounded, 400 weight, filled for selected</span></div>
+          <div class="icons" id="icon-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/site.js"></script>
+  <script type="module">
+    const palettes = [['oro', 'Oro'], ['neb', 'M3X'], ['ember', 'Ember'], ['moss', 'Moss'], ['citrus', 'Citrus'], ['rose', 'Rose'], ['teal', 'Teal']];
+    document.getElementById('pal-switch').innerHTML = palettes.map(([k, v]) => `<button class="chip" data-palette-set="${k}" aria-pressed="false">${v}</button>`).join('');
+
+    const groups = [
+      ['Brand', [['primary', 'on-primary'], ['primary-container', 'on-primary-container'], ['secondary', 'on-secondary'], ['secondary-container', 'on-secondary-container'], ['tertiary', 'on-tertiary'], ['tertiary-container', 'on-tertiary-container']]],
+      ['Surface', [['surface', 'on-surface'], ['sc-lowest', 'on-surface'], ['sc-low', 'on-surface'], ['sc', 'on-surface'], ['sc-high', 'on-surface'], ['sc-highest', 'on-surface'], ['surface-variant', 'on-surface-variant'], ['inverse-surface', 'inverse-on-surface']]],
+      ['Status', [['error', 'on-error'], ['error-container', 'on-error-container'], ['success', 'on-success'], ['success-container', 'on-success-container'], ['warning', 'on-warning'], ['warning-container', 'on-warning-container']]],
+    ];
+    const rolesEl = document.getElementById('roles');
+    const draw = () => {
+      const cs = getComputedStyle(document.documentElement);
+      rolesEl.innerHTML = groups.map(([g, rs]) => `<h3 class="sub">${g}</h3><div class="roles">${rs.map(([f, o]) => `<button class="role" data-copy="var(--${f})" style="background:var(--${f});color:var(--${o})"><b>${f}</b><code>${cs.getPropertyValue('--' + f).trim().slice(0, 28)}</code></button>`).join('')}</div>`).join('') +
+        `<h3 class="sub">Lines and data</h3><div class="roles">${['outline', 'outline-variant'].map((f) => `<button class="role" data-copy="var(--${f})" style="background:var(--${f});color:var(--surface)"><b>${f}</b></button>`).join('')}${[1, 2, 3, 4, 5, 6].map((i) => `<button class="role" data-copy="var(--viz-${i})" style="background:var(--viz-${i});color:var(--surface)"><b>viz-${i}</b></button>`).join('')}</div>`;
+    };
+    document.addEventListener('nds:theme', draw);
+
+    const types = [['display-l', '57 / 64'], ['display-m', '45 / 52'], ['display-s', '36 / 44'], ['headline-l', '32 / 40'], ['headline-m', '28 / 36'], ['headline-s', '24 / 32'], ['title-l', '22 / 28'], ['title-m', '16 / 24'], ['title-s', '14 / 20'], ['body-l', '16 / 24'], ['body-m', '14 / 20'], ['body-s', '12 / 16'], ['label-l', '14 / 20'], ['label-m', '12 / 16'], ['label-s', '11 / 16']];
+    document.getElementById('types').innerHTML = types.map(([k, m]) => `<div class="type-row"><small>t-${k}<br>${m}</small><div class="t-${k} one">The quiet interface wins</div></div>`).join('');
+
+    const radii = [['xs', 4], ['sm', 8], ['md', 12], ['lg', 16], ['xl', 20], ['2xl', 24], ['3xl', 28], ['4xl', 32], ['5xl', 44]];
+    document.getElementById('radii').innerHTML = radii.map(([k, v]) => `<div style="border-radius:var(--r-${k})">r-${k}<br>${v}</div>`).join('');
+    document.getElementById('shapes').innerHTML = ['circle', 'cookie', 'sunny', 'flower', 'clover', 'burst', 'pebble', 'squircle', 'gem', 'arch'].map((s, i) => `<div><span class="avatar xl shape morph" data-shape="${s}" data-tone="${i % 3}"></span>${s}</div>`).join('');
+
+    const sp = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24];
+    document.getElementById('spaces').innerHTML = sp.map((n) => `<div class="s"><span>sp-${n}</span><i style="width:${n * 4}px"></i>${n * 4}</div>`).join('');
+
+    const springs = [['spring-fast', '.35s'], ['spring', '.55s'], ['spring-soft', '.8s'], ['emph', '.4s'], ['ease-io', '.3s']];
+    const sEl = document.getElementById('springs');
+    sEl.innerHTML = springs.map(([k, d]) => `<div class="stack gap-2"><span class="t-label-l">--${k}</span><div class="track"><span class="ball" style="transition:transform ${d} var(--${k})"></span></div></div>`).join('');
+    const play = () => sEl.querySelectorAll('.track').forEach((t) => { t.style.setProperty('--w', t.offsetWidth + 'px'); t.classList.toggle('go'); });
+    document.getElementById('play').onclick = play;
+
+    const ics = 'home search settings favorite star bolt code terminal folder description image mic send add close check arrow_back chevron_right more_vert tune palette widgets deployed_code smart_toy cloud_upload download share edit delete content_copy visibility lock notifications person group verified schedule history undo refresh filter_list sort bookmark flag mail chat call event map language dark_mode light_mode fingerprint key shield bug_report build extension lightbulb rocket_launch'.split(' ');
+    document.getElementById('icon-grid').innerHTML = ics.map((n) => `<button data-copy="${n}"><span class="ic">${n}</span>${n}</button>`).join('');
+    draw(); NDS.setPalette(document.documentElement.dataset.palette);
+  </script>
+</body>
+</html>

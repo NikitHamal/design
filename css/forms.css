@@ -17,7 +17,7 @@
 .input.sm { min-height: var(--ctl); border-radius: var(--r-lg); font-size: 14px; }
 
 /* Adorned field: leading icon, trailing action */
-.adorn { position: relative; display: flex; align-items: center; }
+.adorn { position: relative; display: flex; flex-direction: row; align-items: center; }
 .adorn > .input { padding-left: 44px; } .adorn > .ic { position: absolute; left: 14px; color: var(--on-surface-variant); pointer-events: none; }
 .adorn > .ibtn { position: absolute; right: 6px; }
 .adorn > .ibtn ~ .input, .adorn:has(> .ibtn) > .input { padding-right: 52px; }
