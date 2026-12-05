@@ -42,6 +42,7 @@ section { padding-block: clamp(72px, 11vw, 144px) 0; position: relative; }
 
 /* Top bar: a glass pill that keeps its place */
 .bar { position: fixed; z-index: 60; top: 14px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 5px; max-width: calc(100vw - 20px); --rad: var(--r-pill); }
+@media (max-width: 760px) { .bar { width: calc(100vw - 24px); } }
 .bar .brand { display: flex; align-items: center; gap: 8px; padding: 0 14px 0 8px; font: 650 20px/1 var(--display); font-variation-settings: var(--wonk), 'opsz' 48; letter-spacing: -.02em; flex: none; }
 .bar .brand .mark { width: 26px; height: 26px; }
 .bar nav { position: relative; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
@@ -53,7 +54,7 @@ section { padding-block: clamp(72px, 11vw, 144px) 0; position: relative; }
 .bar .tools { display: flex; gap: 4px; margin-left: 4px; padding-left: 6px; border-left: 1px solid var(--line); flex: none; }
 
 .hide-s { }
-@media (max-width: 760px) { .bar nav { display: none; } .bar .tools { border: 0; margin: 0; padding: 0; } .bar .brand { padding-right: 10px; } }
+@media (max-width: 760px) { .bar nav { display: none; } .bar .tools { border: 0; margin: 0 0 0 auto; padding: 0; } .bar .brand { padding-right: 10px; } }
 
 /* Reveal */
 .js [data-reveal] { opacity: 0; translate: 0 28px; transition: opacity .8s var(--std), translate 1s var(--emph); transition-delay: calc(var(--i, 0) * 70ms); }

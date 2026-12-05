@@ -15,6 +15,7 @@ Live: https://nikithamal.github.io/design/
 | `foundations.html` `components.html` | Live reference. |
 | `templates/` | Landing, dashboard, agent chat, settings and sign in. |
 | `juice/` | Juice, the fruit-and-foil sibling: flavors, chrome type, SVG fruit, gradient lab, glass kit. Agent contract in `juice/JUICE.md`. |
+| `juice2/` | Juice 2: the textured upgrade. Citrus flavors, six materials (gel, foil, glass, zest, lacquer, print), Fraunces display, mesh lab, type tester, three phone screens. Agent contract in `juice2/JUICE2.md`. |
 | `oro/` | The Oro web replica as imported, and `oro/system.html`, its spec rendered with Oro's own CSS. |
 | `ai/DESIGN.md` | The agent contract. Paste it into any coding agent. |
 | `ai/RUBRIC.md` | Review rubric and the patterns that make a page look machine-made. |

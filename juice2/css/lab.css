@@ -58,7 +58,7 @@
 @media (max-width: 980px) {
   .lab, .type-grid { grid-template-columns: 1fr; }
   .flavors { flex-direction: column; height: auto; }
-  .fl { flex: none; height: 68px; flex-direction: row; align-items: center; padding: 0 22px; transition: height .8s var(--spring-soft); }
+  .fl { flex: none; height: 68px; flex-direction: row; align-items: center; justify-content: flex-start; padding: 0 22px; transition: height .8s var(--spring-soft); }
   .fl:hover { flex: none; } .fl[aria-pressed="true"] { flex: none; height: 300px; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 22px; }
   .fl .nm, .fl[aria-pressed="true"] .nm { font-size: 24px; }
   .fl[aria-pressed="true"] .nm { font-size: 40px; }

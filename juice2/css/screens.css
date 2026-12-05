@@ -63,3 +63,4 @@
 
 .foot { display: flex; justify-content: space-between; align-items: center; padding-block: 96px 40px; }
 .foot nav { display: flex; gap: 6px; } .foot nav a { padding: 10px 16px; border-radius: var(--r-pill); font: 500 14px/1 var(--font); color: var(--ink-2); } .foot nav a:hover { background: var(--glass); color: var(--ink); }
+@media (max-width: 640px) { .stg { flex-wrap: wrap; gap: 10px; } .stg span { width: 52px; } .stagger { padding: 22px; } }

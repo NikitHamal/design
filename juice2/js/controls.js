@@ -11,7 +11,7 @@ export default function () {
   document.addEventListener('input', (e) => { if (e.target.matches('.slider')) fill(e.target); });
   const sw = $('#sweet'), so = $('#sweet-o'); sw?.addEventListener('input', () => { so.textContent = sw.value; });
 
-  const seg = $('#seg'); if (seg) { const place = indicator(seg, '[aria-pressed="true"]'); seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', seg).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); place(); }); document.fonts?.ready.then(place); }
+  $$('.seg').forEach((seg) => { const place = indicator(seg, '[aria-pressed="true"]'); seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', seg).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); place(); }); document.fonts?.ready.then(place); });
 
   const sel = $('#sel'); if (sel) {
     const trig = $('.trigger', sel), open = (v) => { sel.classList.toggle('open', v); trig.setAttribute('aria-expanded', String(v)); };
