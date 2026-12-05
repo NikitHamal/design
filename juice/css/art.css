@@ -1,7 +1,7 @@
 /* Juice art: fruit built from gradients alone. Orbs, citrus slices, drops, leaves, horizon. */
 
 /* Orb: a lit sphere. Set --o1 (light), --o2 (body), --o3 (core shade), --s (size). */
-.orb { --o1: var(--fruit-100); --o2: var(--fruit); --o3: var(--fruit-700); --s: 120px; position: relative; width: var(--s); aspect-ratio: 1; border-radius: 50%; flex: none;
+.orb { display: block; --o1: var(--fruit-100); --o2: var(--fruit); --o3: var(--fruit-700); --s: 120px; position: relative; width: var(--s); aspect-ratio: 1; border-radius: 50%; flex: none;
   background:
     radial-gradient(circle at 31% 22%, oklch(1 0 0 / .96) 0 3%, oklch(1 0 0 / .0) 10%),
     radial-gradient(ellipse at 50% 112%, color-mix(in oklch, var(--o1) 75%, transparent) 0, transparent 52%),
