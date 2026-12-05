@@ -90,7 +90,155 @@
         </article>
       </div>
     </div></section>
-    <!-- sections -->
+    <section id="color"><div class="shell">
+      <div class="sec-h" data-reveal><h2>Color</h2></div>
+      <div class="flavors" id="flavors" data-reveal></div>
+
+      <div class="lab tile mesh" id="lab" data-reveal>
+        <div class="lab-stage" id="lab-stage" role="group" aria-label="Mesh canvas"></div>
+        <div class="lab-panel glass">
+          <h3 class="panel-h">Mesh lab</h3>
+          <div class="lab-swatches" id="lab-sw" role="radiogroup" aria-label="Point color"></div>
+          <label class="row-ctl"><span class="t-label">Softness</span><input class="slider" id="lab-soft" type="range" min="30" max="90" value="62" aria-label="Softness"></label>
+          <div class="row-ctl"><span class="t-label">Grain</span><button class="switch" role="switch" aria-checked="true" id="lab-grain" data-own aria-label="Grain"></button></div>
+          <div class="row-ctl"><span class="t-label">Foil band</span><button class="switch" role="switch" aria-checked="false" id="lab-foil" data-own aria-label="Foil band"></button></div>
+          <pre class="code" id="lab-code" aria-label="CSS"></pre>
+          <div class="lab-actions"><button class="btn glass" id="lab-shuffle"><span data-ic="spark" data-s="17"></span>Shuffle</button><button class="btn gel" id="lab-copy"><span data-ic="copy" data-s="17"></span>Copy CSS</button></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="type"><div class="shell">
+      <div class="sec-h" data-reveal><h2>Type</h2></div>
+      <div class="type-grid">
+        <div class="specimen tile mesh" data-reveal>
+          <div class="spec-text display foil-text" id="spec" contenteditable="true" spellcheck="false" aria-label="Type tester">Pressed fresh</div>
+          <p class="spec-abc" id="spec-abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+          <div class="axes glass">
+            <label class="ax"><span class="t-label">Weight</span><input class="slider" type="range" min="100" max="900" value="700" data-axis="wght"><output class="mono">700</output></label>
+            <label class="ax"><span class="t-label">Soft</span><input class="slider" type="range" min="0" max="100" value="100" data-axis="SOFT"><output class="mono">100</output></label>
+            <label class="ax"><span class="t-label">Optical</span><input class="slider" type="range" min="9" max="144" value="144" data-axis="opsz"><output class="mono">144</output></label>
+            <div class="ax"><span class="t-label">Wonk</span><button class="switch" role="switch" aria-checked="true" id="ax-wonk" data-own aria-label="Wonk"></button><output class="mono">on</output></div>
+          </div>
+        </div>
+        <div class="scale glass" data-reveal style="--i:1">
+          <div class="srow"><span class="mono dim">Display</span><span class="display" style="font-size:clamp(48px,6vw,84px)">Squeeze</span></div>
+          <div class="srow"><span class="mono dim">Title</span><span class="display" style="font-size:40px;line-height:1;font-weight:650;letter-spacing:-.025em">Cold pressed daily</span></div>
+          <div class="srow"><span class="mono dim">Heading</span><span style="font:600 22px/28px var(--font)">Pulp, peel and pith</span></div>
+          <div class="srow"><span class="mono dim">Body</span><span class="t-body">Colour is a fill with its label. Depth is gloss, rim and grain, never a shadow.</span></div>
+          <div class="srow"><span class="mono dim">Label</span><span class="t-label">Save changes</span></div>
+          <div class="srow"><span class="mono dim">Mono</span><span class="mono">--f-400: oklch(.74 .21 30)</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="controls"><div class="shell">
+      <div class="sec-h" data-reveal><h2>Controls</h2></div>
+      <div class="bench tile mesh" data-reveal>
+        <div class="panel glass span-7">
+          <h3 class="panel-h">Buttons</h3>
+          <div class="wrap"><button class="btn gel lg">Press</button><button class="btn foil lg">Foil</button><button class="btn lacquer lg">Lacquer</button><button class="btn glass lg">Glass</button></div>
+          <div class="wrap"><button class="btn gel"><span data-ic="plus" data-s="18"></span>New project</button><button class="btn line">Outline</button><button class="btn ghost">Ghost</button><button class="btn gel" disabled>Disabled</button></div>
+          <div class="wrap"><button class="btn gel sm">Small</button><button class="btn gel icon" aria-label="Send" data-tip="Send"><span data-ic="up" data-s="20" data-w="2.2"></span></button><button class="btn glass icon" aria-label="Search" data-tip="Search"><span data-ic="search" data-s="19"></span></button><button class="btn foil icon" aria-label="Spark" data-tip="Spark"><span data-ic="spark" data-s="19"></span></button><button class="btn lacquer icon" aria-label="Drop"><span data-ic="drop" data-s="19"></span></button></div>
+          <div class="wrap" id="chips"><button class="chip" aria-pressed="true">Pulp</button><button class="chip" aria-pressed="false">Peel</button><button class="chip" aria-pressed="false"><span data-ic="check" data-s="15" data-w="2.4"></span>Pith</button><button class="chip" aria-pressed="true">Seeds</button><span class="badge fruit">New</span><span class="badge leaf">Fresh</span><span class="badge">Draft</span></div>
+        </div>
+        <div class="panel glass span-5">
+          <h3 class="panel-h">Inputs</h3>
+          <label class="field"><input placeholder=" " value="Orchard"><label>Project name</label></label>
+          <div class="select" id="sel"><button class="trigger" aria-haspopup="listbox" aria-expanded="false"><span data-val>Cold press</span><span data-ic="chev" data-s="18"></span></button>
+            <div class="listbox" role="listbox"><button class="opt" role="option" aria-selected="true">Cold press<span data-ic="check" data-s="16" data-w="2.4"></span></button><button class="opt" role="option" aria-selected="false">Centrifugal<span data-ic="check" data-s="16" data-w="2.4"></span></button><button class="opt" role="option" aria-selected="false">Hand squeezed<span data-ic="check" data-s="16" data-w="2.4"></span></button></div></div>
+          <div class="seg glass" id="seg"><i class="ind gel"></i><button aria-pressed="true">Day</button><button aria-pressed="false">Week</button><button aria-pressed="false">Month</button></div>
+        </div>
+        <div class="panel glass span-5">
+          <h3 class="panel-h">Toggles</h3>
+          <div class="row-ctl"><span class="t-label">Auto deploy</span><button class="switch" role="switch" aria-checked="true" aria-label="Auto deploy"></button></div>
+          <div class="row-ctl"><span class="t-label">Notifications</span><button class="switch" role="switch" aria-checked="false" aria-label="Notifications"></button></div>
+          <div class="row-ctl"><span class="t-label">Include seeds</span><button class="check" role="checkbox" aria-checked="true" aria-label="Include seeds"><span data-ic="check" data-s="15" data-w="3"></span></button></div>
+          <div class="row-ctl"><span class="t-label">Pulp</span><button class="check round" role="checkbox" aria-checked="false" aria-label="Pulp"><span data-ic="check" data-s="15" data-w="3"></span></button></div>
+        </div>
+        <div class="panel glass span-7">
+          <h3 class="panel-h">Level</h3>
+          <label class="row-ctl"><span class="t-label">Sweetness</span><input class="slider" id="sweet" type="range" min="0" max="100" value="64" aria-label="Sweetness"><output class="mono" id="sweet-o">64</output></label>
+          <div class="pour" id="pour" role="progressbar" aria-valuenow="62"><i></i></div>
+          <div class="wrap"><button class="btn gel" id="pour-go"><span data-ic="play" data-s="16"></span>Pour</button><button class="btn glass" id="dlg-open">Dialog</button><button class="btn glass" id="toast-go">Toast</button></div>
+        </div>
+      </div>
+      <dialog class="dlg" id="dlg"><div class="box glass"><h3>Squeeze the last one?</h3><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn gel" data-close>Squeeze</button></div></div></dialog>
+    </div></section>
+    <section id="screens"><div class="shell">
+      <div class="sec-h" data-reveal><h2>Screens</h2></div>
+      <div class="phones">
+        <div class="phone" data-flavor="lime" data-reveal>
+          <div class="screen">
+            <div class="scr-mesh"></div><i class="isle"></i>
+            <div class="scr-top"><button class="btn ghost icon sm" aria-label="Back"><span data-ic="chev" data-s="20" style="rotate:90deg"></span></button><div class="ttl">Orchard</div><span class="avatar" style="width:34px;height:34px"></span></div>
+            <div class="chat">
+              <div class="bub me">Add a checkout page with a plan picker</div>
+              <div class="bub ai glass">
+                <div class="steps">
+                  <div class="st done"><span class="tick gel" data-ic="check" data-s="12" data-w="3"></span>Read the project</div>
+                  <div class="st done"><span class="tick gel" data-ic="check" data-s="12" data-w="3"></span>Write checkout.html</div>
+                  <div class="st"><span class="tick spin-t"></span>Check the layout</div>
+                </div>
+                <div class="pour" style="--p:72%;height:10px"><i></i></div>
+                <div class="codebit mono">checkout.html<span class="dim"> +84</span></div>
+              </div>
+              <div class="bub ai glass">Done. Three plans, one foil card for Pro.</div>
+            </div>
+            <div class="composer glass"><button class="btn ghost icon sm" aria-label="Add"><span data-ic="plus" data-s="19"></span></button><span class="ph">Message</span><button class="btn ghost icon sm" aria-label="Dictate"><span data-ic="mic" data-s="18"></span></button><button class="btn gel icon sm" aria-label="Send"><span data-ic="up" data-s="18" data-w="2.4"></span></button></div>
+          </div>
+        </div>
+
+        <div class="phone lift" data-flavor="blood" data-reveal style="--i:1">
+          <div class="screen">
+            <div class="scr-mesh"></div><i class="isle"></i>
+            <div class="scr-top"><div class="big">Projects</div><button class="btn glass icon sm" aria-label="Search"><span data-ic="search" data-s="18"></span></button></div>
+            <div class="wrap" style="padding:0 18px"><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Shipped</button><button class="chip" aria-pressed="false">Drafts</button></div>
+            <div class="plist">
+              <div class="pc glass"><span class="thumb zest"><b>O</b></span><div><b>Orchard</b><span><i data-ic="branch" data-s="13"></i>main</span></div><span class="badge leaf">Shipped</span></div>
+              <div class="pc glass"><span class="thumb lacquer"><b>P</b></span><div><b>Pantry</b><span><i data-ic="branch" data-s="13"></i>checkout</span></div><span class="badge fruit">Review</span></div>
+              <div class="pc glass"><span class="thumb foil"><b>G</b></span><div><b>Grove</b><span><i data-ic="branch" data-s="13"></i>main</span></div><span class="badge">Draft</span></div>
+              <div class="pc glass"><span class="thumb gel"><b>S</b></span><div><b>Seedling</b><span><i data-ic="branch" data-s="13"></i>main</span></div><span class="badge leaf">Shipped</span></div>
+            </div>
+            <div class="tabs glass"><i class="ind gel"></i><span class="on" data-ic="folder" data-s="21"></span><span data-ic="spark" data-s="21"></span><span data-ic="cloud" data-s="21"></span><span data-ic="user" data-s="21"></span></div>
+          </div>
+        </div>
+
+        <div class="phone" data-flavor="grapefruit" data-reveal style="--i:2">
+          <div class="screen">
+            <div class="scr-mesh"></div><i class="isle"></i>
+            <div class="scr-top"><div class="big">Pro</div><button class="btn ghost icon sm" aria-label="Close"><span data-ic="x" data-s="19"></span></button></div>
+            <div class="seg glass" style="margin:0 18px;--rad:var(--r-pill);align-self:flex-start"><i class="ind gel" style="width:76px"></i><button aria-pressed="false">Month</button><button aria-pressed="true">Year</button></div>
+            <div class="plan foil"><div class="price"><span class="display">$9</span><span class="mono">per month</span></div><ul><li><span data-ic="check" data-s="15" data-w="2.6"></span>Unlimited projects</li><li><span data-ic="check" data-s="15" data-w="2.6"></span>Cloud deploys</li><li><span data-ic="check" data-s="15" data-w="2.6"></span>Priority models</li></ul></div>
+            <div class="plan2 glass"><div><b>Free</b><span class="mono dim">$0</span></div><span class="badge">Current</span></div>
+            <div class="cta"><button class="btn gel lg" style="width:100%">Continue</button></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="motion"><div class="shell">
+      <div class="sec-h" data-reveal><h2>Motion</h2></div>
+      <div class="curves" id="curves" data-reveal></div>
+      <div class="stagger tile mesh" data-reveal>
+        <div class="stg" id="stg"></div>
+        <button class="btn gel" id="stg-go"><span data-ic="play" data-s="16"></span>Replay</button>
+      </div>
+    </div></section>
+
+    <section id="contract"><div class="shell">
+      <div class="sec-h" data-reveal><h2>Contract</h2></div>
+      <div class="contract">
+        <div class="tile mesh ct-code" data-reveal>
+          <div class="lacquer ct-box"><div class="ct-bar"><span class="mono">JUICE2.md</span><button class="btn glass sm" id="copy-contract-2"><span data-ic="copy" data-s="16"></span>Copy</button></div><pre class="mono" id="ct-pre"></pre></div>
+        </div>
+        <div class="bans glass" data-reveal style="--i:1">
+          <h3 class="panel-h">Never</h3>
+          <ul id="bans"></ul>
+        </div>
+      </div>
+    </div></section>
+    <footer class="foot shell"><span class="display" style="font-size:28px;font-weight:650">Juice 2</span><nav><a href="../">NDS</a><a href="../juice/">Juice</a><a href="JUICE2.md">JUICE2.md</a></nav></footer>
   </main>
 
   <script type="module" src="js/main.js"></script>

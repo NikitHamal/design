@@ -79,5 +79,6 @@ html[data-theme="light"], html[data-theme="light"] [data-flavor] {
   --line: oklch(.3 .05 var(--h) / .12); --line-2: oklch(.3 .05 var(--h) / .22);
   --glass: oklch(1 0 0 / .42); --glass-2: oklch(1 0 0 / .62); --listbox: oklch(.99 .01 var(--h2));
   --grain: var(--grain-k); --grain-a: .12; --foil-a: .7;
+  --chrome: linear-gradient(180deg, oklch(.6 var(--c) var(--h2)) 0%, oklch(.54 var(--c) var(--h)) 30%, oklch(.46 var(--c) var(--h)) 47%, oklch(.18 .06 calc(var(--h) - 12)) 50%, oklch(.44 var(--c) var(--h)) 54%, oklch(.6 .16 var(--h2)) 82%, oklch(.72 .14 var(--h2)) 100%);
   --mesh-1: oklch(.78 var(--c) var(--h) / .75); --mesh-2: oklch(.9 calc(var(--c) * .8) var(--h2) / .85); --mesh-3: oklch(.68 var(--c) calc(var(--h) - 14) / .55);
 }

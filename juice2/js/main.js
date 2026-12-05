@@ -56,4 +56,4 @@ hydrateIcons(); tooltips(); copyClicks(); syncUi(); readout();
 document.fonts?.ready.then(() => { placeNav(); placeDock(); });
 
 // Optional modules: each fails soft so one broken panel never takes the page down.
-['lab', 'type', 'controls', 'motion'].forEach((m) => import(`./${m}.js`).then((x) => x.default?.()).catch(() => {}));
+['lab', 'type', 'controls', 'motion', 'contract'].forEach((m) => import(`./${m}.js`).then((x) => x.default?.()).catch(() => {}));
