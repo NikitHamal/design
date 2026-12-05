@@ -81,9 +81,13 @@ section.block#kit::before, section.block#lab::before { content: ''; position: ab
 .select.up > .listbox, .select.wide > .listbox { min-width: 220px; }
 @media (max-width: 700px) {
   .ramp { grid-template-columns: repeat(5, 1fr); } .sw { height: 72px; padding: 8px; }
-  .hero .display { font-size: 41vw; }
-  .fx-slice { right: -26%; top: 5%; width: 74vw; } .fx-straw { left: -4%; top: 44%; width: 38vw; } .fx-cherry { left: 40%; top: 60%; width: 30vw; } .fx-wedge { right: -4%; top: 47%; width: 40vw; }
+  .hero .display { font-size: 33vw; }
+  .fx-slice { right: -26%; top: 5%; width: 74vw; } .fx-straw { left: -4%; top: 47%; width: 40vw; } .fx-cherry { left: 42%; top: 58%; width: 32vw; } .fx-wedge { right: -4%; top: 47%; width: 40vw; }
   .fx-d1 { right: 40%; top: 16%; } .fx-d2 { left: 8%; top: 36%; } .fx-d3 { right: 6%; top: 42%; }
   .hero-core { padding-top: 138px; } .hero-cta { margin-top: 20px; }
 }
 .lab-ctl .seg { display: flex; flex-wrap: nowrap; align-self: stretch; } .lab-ctl .seg button { flex: 1; padding: 0 6px; }
+.proj { border-color: var(--line); background-image: linear-gradient(150deg, color-mix(in oklch, var(--fruit) 26%, transparent), transparent 72%); }
+.proj .ic.more { font-size: 20px; }
+.proj { background-size: 100% 100%; }
+.radii > div { background: var(--metal-soft); color: var(--on-fruit); }

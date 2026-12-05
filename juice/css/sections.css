@@ -118,7 +118,7 @@ html[data-theme="dark"] .composer { --rim: linear-gradient(150deg, oklch(1 0 0 /
 .mini-composer .btn { --bh: 38px; }
 .row-sec { display: flex; justify-content: space-between; align-items: center; font: 600 15px/20px var(--font); padding: 0 4px; }
 .proj { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: var(--r-xl); border: 1px solid var(--line-2); overflow: hidden; background-image: radial-gradient(circle, var(--line-2) 1px, transparent 1.6px); background-size: 14px 14px; }
-.proj b { font: 600 15px/20px var(--font); } .proj span { font: 400 12px/16px var(--font); color: var(--ink-3); }
+.proj b { font: 600 15px/20px var(--font); } .proj span:not(.ic) { font: 400 12px/16px var(--font); color: var(--ink-3); }
 .proj .orb { position: absolute; right: 18px; bottom: -22px; --s: 92px; }
 .proj .more { position: absolute; right: 8px; top: 8px; color: var(--ink-3); }
 .scr .dock { position: absolute; left: 14px; right: 14px; bottom: 24px; z-index: 5; }
