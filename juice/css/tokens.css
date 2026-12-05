@@ -68,6 +68,7 @@ html[data-theme="light"], html:not([data-theme]), .force-light {
   --blob-a: .55; --grain: .05; --accent-text: var(--fruit-700);
   --rim: linear-gradient(150deg, oklch(1 0 0 / .95), oklch(1 0 0 / .3) 30%, var(--fruit-300) 62%, oklch(1 0 0 / .8));
   --orb-shade: .12;
+  --metal-ink: linear-gradient(118deg, var(--fruit-700), var(--fruit-500) 20%, var(--fruit-800) 40%, var(--fruit) 58%, var(--fruit-600) 78%, var(--fruit-800));
 }
 html[data-theme="dark"], .force-dark {
   color-scheme: dark;
@@ -80,4 +81,5 @@ html[data-theme="dark"], .force-dark {
   --blob-a: .42; --grain: .09; --accent-text: var(--fruit-300);
   --rim: linear-gradient(150deg, oklch(1 0 0 / .6), oklch(1 0 0 / .08) 32%, var(--fruit-600) 64%, oklch(1 0 0 / .45));
   --orb-shade: .3;
+  --metal-ink: linear-gradient(118deg, var(--fruit-100), var(--fruit) 22%, var(--fruit-50) 42%, var(--fruit-300) 60%, var(--fruit-500) 80%, var(--fruit-200));
 }

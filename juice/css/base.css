@@ -54,7 +54,7 @@ section.block { padding-block: clamp(56px, 9vw, 112px); position: relative; }
 .t-label { font: 500 13px/18px var(--font); letter-spacing: .01em; }
 .t-mono { font: 500 12px/18px var(--mono); }
 .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
-.metal-text { background: var(--metal); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: shine 9s linear infinite alternate; }
+.metal-text { background: var(--metal-ink); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: shine 9s linear infinite alternate; }
 .muted { color: var(--ink-2); }
 
 /* Reveal on scroll */

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-flavor="tangerine">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Juice: Nikit Design System</title>
+  <script src="js/init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="nav glass rim" id="top">
+    <a class="btn icon ghost sm" href="../index.html" aria-label="Back to NDS"><span class="ic">arrow_back</span></a>
+    <a class="brand" href="#top"><span class="orb metal flat" style="--s:28px"></span>Juice</a>
+    <nav class="links" aria-label="Sections"><a href="#flavors">Flavors</a><a href="#surfaces">Surfaces</a><a href="#kit">Kit</a><a href="#screens">Screens</a><a href="#tokens">Tokens</a></nav>
+    <span class="grow"></span>
+    <div class="select" data-select="flavor">
+      <button class="trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Flavor"><span class="orb flat" style="--s:24px" data-flavor-orb></span><span class="name" data-label></span><span class="ic chev">expand_more</span></button>
+      <div class="listbox" role="listbox" id="nav-flavors"></div>
+    </div>
+    <button class="btn icon ghost sm" data-theme-toggle aria-label="Toggle dark mode"><span class="ic">dark_mode</span></button>
+    <a class="btn icon ghost sm" href="https://github.com/NikitHamal/design" aria-label="Source"><span class="ic">code</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="horizon" aria-hidden="true"><i class="metal"></i></div>
+      <div class="shell hero-grid">
+        <div>
+          <h1 class="display metal-text">Juice</h1>
+          <div class="row wrap hero-cta">
+            <a class="btn gel lg rim" href="#kit"><span class="ic">widgets</span>Open the kit</a>
+            <a class="btn glass lg rim" href="#flavors">Flavors</a>
+          </div>
+          <div class="flavor-dock glass rim" id="dock" role="group" aria-label="Flavor"></div>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="sparks"></div>
+          <div class="fruit f-slice" style="--d:14"><div class="bob" style="--bt:9s"><div class="slice"><i class="flesh"></i></div></div></div>
+          <div class="fruit f-berry" style="--d:38"><div class="bob" style="--bt:6s;--bd:-1s"><div class="orb berry"></div></div></div>
+          <div class="fruit f-leaf" style="--d:30"><div class="bob" style="--bt:7s;--bd:-3s"><div class="orb leaf"></div></div></div>
+          <div class="fruit f-sun" style="--d:44"><div class="bob" style="--bt:8s;--bd:-2s"><div class="orb sun"></div></div></div>
+          <div class="fruit f-chrome" style="--d:52"><div class="bob" style="--bt:5.5s;--bd:-4s"><div class="orb chrome"></div></div></div>
+          <div class="fruit f-metal" style="--d:34"><div class="bob" style="--bt:6.5s;--bd:-2.5s"><div class="orb metal"></div></div></div>
+          <div class="fruit f-drop1" style="--d:60"><div class="bob" style="--bt:5s"><div class="drop"></div></div></div>
+          <div class="fruit f-drop2" style="--d:60"><div class="bob" style="--bt:4.5s;--bd:-1s"><div class="drop"></div></div></div>
+          <div class="fruit f-sprig" style="--d:26"><div class="leaf"></div></div>
+          <div class="fruit f-card glass rim" style="--d:20">
+            <div class="row"><span class="av s orb flat" style="--s:32px"></span><b data-flavor-name></b><span class="badge fruit end">Active</span></div>
+            <div class="bar"><i style="--v:72%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+    <section class="block" id="flavors">
+      <div class="shell">
+        <div class="sec-head" data-reveal><h2 class="h2">Pick a <span class="serif metal-text">flavor</span></h2></div>
+        <div class="flavors" id="flavor-grid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="surfaces">
+      <div class="shell">
+        <div class="sec-head" data-reveal><h2 class="h2">Foil, steel, glass</h2></div>
+        <div class="tiles">
+          <button class="tile metal" data-copy="var(--metal)" data-reveal><span class="orb metal flat"></span><span class="tag"><b>Foil</b><span>--metal</span></span></button>
+          <button class="tile steel" data-copy="var(--steel)" data-reveal style="--i:1"><span class="tag"><b>Steel</b><span>--steel</span></span></button>
+          <button class="tile chrome" data-copy="var(--chrome)" data-reveal style="--i:2"><span class="tag"><b>Chrome</b><span>--chrome</span></span></button>
+          <button class="tile glassy" data-copy=".glass" data-reveal><span class="panel glass rim"></span><span class="tag"><b>Glass</b><span>.glass</span></span></button>
+          <button class="tile mesh" data-copy="mesh" data-reveal style="--i:1"><span class="tag"><b>Mesh</b><span>fruit mix</span></span></button>
+          <button class="tile ripple" data-copy="ripple" data-reveal style="--i:2"><span class="tag"><b>Ripple</b><span>rings</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kit">
+      <div class="shell">
+        <div class="sec-head" data-reveal><h2 class="h2">The <span class="serif metal-text">kit</span></h2></div>
+        <div class="kit">
+          <div class="card k7" data-reveal>
+            <span class="cell-title">Buttons</span>
+            <div class="row wrap">
+              <button class="btn gel lg rim">Gel</button><button class="btn steel lg rim">Steel</button><button class="btn ink lg">Ink</button><button class="btn line lg">Line</button><button class="btn soft lg">Soft</button>
+            </div>
+            <div class="fruit-panel" style="padding:20px;border-radius:var(--r-xl)">
+              <div class="row wrap">
+                <button class="btn glass rim"><span class="ic">add</span>Glass</button>
+                <button class="btn gel sm rim">Small</button>
+                <button class="btn icon gel rim" aria-label="Favorite"><span class="ic fill">star</span></button>
+                <button class="btn icon steel rim" aria-label="Share"><span class="ic">ios_share</span></button>
+                <button class="btn icon glass rim" aria-label="More"><span class="ic">more_horiz</span></button>
+              </div>
+            </div>
+            <div class="row wrap">
+              <button class="chip" aria-pressed="true" data-toggle><span class="ic tog">check</span>Fresh</button>
+              <button class="chip" aria-pressed="false" data-toggle>Cold pressed</button>
+              <button class="chip" aria-pressed="false" data-toggle>Zest</button>
+              <span class="badge fruit">New</span><span class="badge">Beta</span>
+            </div>
+          </div>
+
+          <div class="card k5" data-reveal style="--i:1">
+            <span class="cell-title">Controls</span>
+            <div class="line-row"><span class="t-title">Notifications</span><button class="switch" role="switch" aria-checked="true" aria-label="Notifications"></button></div>
+            <div class="line-row"><span class="t-title">Haptics</span><button class="switch" role="switch" aria-checked="false" aria-label="Haptics"></button></div>
+            <div class="stack" style="--gap:2px"><div class="line-row" style="min-height:32px"><span class="t-title">Sweetness</span><b class="t-mono" data-out>64</b></div><input class="slider" type="range" min="0" max="100" value="64" aria-label="Sweetness"></div>
+            <div class="seg" data-seg role="tablist"><i class="ind"></i><button role="tab" aria-selected="true">Day</button><button role="tab" aria-selected="false">Week</button><button role="tab" aria-selected="false">Month</button></div>
+            <div class="row" style="gap:20px"><div class="ring-wrap"><div class="ring" style="--v:72"></div><b>72</b></div><div class="grow stack" style="--gap:12px"><div class="bar"><i style="--v:78%"></i></div><div class="bar"><i style="--v:42%"></i></div></div></div>
+          </div>
+
+          <div class="card k5" data-reveal>
+            <span class="cell-title">Fields</span>
+            <div class="field"><span class="lbl">Framework</span>
+              <div class="select" data-select="framework">
+                <button class="trigger" aria-haspopup="listbox" aria-expanded="false"><span data-label>React</span><span class="ic chev">expand_more</span></button>
+                <div class="listbox" role="listbox">
+                  <button class="opt" role="option" aria-selected="true" data-value="react"><span class="lab">React</span><span class="ic chk">check</span></button>
+                  <button class="opt" role="option" aria-selected="false" data-value="vue"><span class="lab">Vue</span><span class="ic chk">check</span></button>
+                  <button class="opt" role="option" aria-selected="false" data-value="html"><span class="lab">Plain HTML</span><span class="ic chk">check</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="field"><label for="f-name">Name</label><div class="control rim live"><span class="ic">person</span><input id="f-name" placeholder="Nikit Hamal" autocomplete="off"></div></div>
+            <div class="field"><label for="f-q">Search</label><div class="control rim live"><span class="ic">search</span><input id="f-q" placeholder="Find a blend" autocomplete="off"><span class="ic">mic</span></div></div>
+          </div>
+
+          <div class="card k7" data-reveal style="--i:1">
+            <span class="cell-title">Prompt composer</span>
+            <div class="thread" data-thread>
+              <div class="bubble me">Redesign my onboarding</div>
+              <div class="bubble ai">Three screens, one action each. Starting with the welcome.</div>
+            </div>
+            <div class="composer rim live" data-composer data-empty>
+              <div class="files" data-files></div>
+              <textarea rows="1" placeholder="Ask Juice" aria-label="Prompt"></textarea>
+              <div class="cbar">
+                <button class="btn icon ghost" data-attach aria-label="Attach file"><span class="ic">add</span></button>
+                <button class="chip" aria-pressed="false" data-toggle><span class="ic">travel_explore</span>Search</button>
+                <button class="chip" aria-pressed="true" data-toggle><span class="ic">bolt</span>Think</button>
+                <span class="grow"></span>
+                <div class="select up" data-select="model">
+                  <button class="trigger" aria-haspopup="listbox" aria-expanded="false"><span data-label>Press 2</span><span class="ic chev">expand_more</span></button>
+                  <div class="listbox" role="listbox">
+                    <button class="opt" role="option" aria-selected="true" data-value="p2"><span class="ic">bolt</span><span class="lab">Press 2</span><span class="meta">Fast</span><span class="ic chk">check</span></button>
+                    <button class="opt" role="option" aria-selected="false" data-value="p2x"><span class="ic">psychology</span><span class="lab">Press 2 Max</span><span class="meta">Deep</span><span class="ic chk">check</span></button>
+                    <button class="opt" role="option" aria-selected="false" data-value="p1"><span class="ic">spa</span><span class="lab">Press 1</span><span class="meta">Light</span><span class="ic chk">check</span></button>
+                  </div>
+                </div>
+                <button class="btn icon gel send rim" data-send aria-label="Send"><span class="ic">arrow_upward</span></button>
+              </div>
+            </div>
+            <div class="suggest"><button class="chip" data-suggest>Write release notes</button><button class="chip" data-suggest>Plan a launch</button><button class="chip" data-suggest>Name my app</button></div>
+          </div>
+
+          <div class="card k5" data-reveal>
+            <span class="cell-title">Lists</span>
+            <div class="row"><div class="av-group"><span class="av orb berry flat"></span><span class="av orb leaf flat"></span><span class="av orb sun flat"></span><span class="av orb metal flat"></span></div><span class="t-small">4 online</span></div>
+            <div class="stack" style="--gap:2px">
+              <a class="item" href="#kit"><span class="av orb berry flat"><i class="st"></i></span><span class="grow"><b class="t-title">Strawberry blend</b><br><span class="meta">Edited 2m ago</span></span><span class="ic">chevron_right</span></a>
+              <a class="item" href="#kit"><span class="av orb leaf flat"><i class="st" style="background:var(--sun)"></i></span><span class="grow"><b class="t-title">Lime sprint</b><br><span class="meta">Edited yesterday</span></span><span class="badge fruit">3</span></a>
+              <a class="item" href="#kit"><span class="av orb sun flat"></span><span class="grow"><b class="t-title">Mango board</b><br><span class="meta">Edited Tue</span></span><span class="ic">chevron_right</span></a>
+            </div>
+          </div>
+
+          <div class="card k4 sheen fruit-panel" data-reveal style="--i:1">
+            <span class="glow"></span>
+            <span class="cell-title">Pressed this week</span>
+            <div class="row"><span class="big-num">2,480</span><span class="badge fruit">+18%</span></div>
+            <svg class="spark" viewBox="0 0 240 72" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--fruit-300)"/><stop offset="1" style="stop-color:var(--fruit-700)"/></linearGradient></defs><path d="M2 58 C 22 52, 34 60, 52 42 S 86 48, 104 30 S 138 40, 156 22 S 196 30, 214 12 S 232 14, 238 6" stroke="url(#sg)"/></svg>
+          </div>
+
+          <div class="card k3" data-reveal style="--i:2">
+            <span class="cell-title">Feedback</span>
+            <button class="btn gel rim" data-toast="Blend saved"><span class="ic">check</span>Toast</button>
+            <div class="note"><span class="ic">info</span>Fresh batch ready</div>
+            <div class="note ok"><span class="ic">check_circle</span>Synced</div>
+            <div class="note err"><span class="ic">error</span>Out of fruit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <div class="shell">
+        <div class="sec-head" data-reveal><h2 class="h2">Screens</h2></div>
+        <div class="phones">
+          <div class="phone rim" data-tilt data-reveal><div class="scr sun">
+            <i class="isle"></i>
+            <div class="status"><span>9:41</span><span class="r"><span class="ic">signal_cellular_alt</span><span class="ic">wifi</span><span class="ic">battery_full</span></span></div>
+            <div class="sky"><span class="orb cream moon flat"></span><div class="sparks"></div>
+              <i class="cloud" style="left:-14%;bottom:-9%;width:62%;height:30%"></i><i class="cloud" style="left:26%;bottom:-12%;width:60%;height:34%"></i><i class="cloud" style="right:-16%;bottom:-8%;width:56%;height:28%"></i>
+            </div>
+            <div class="sky-fade"></div>
+            <div class="sun-body">
+              <h3>Fresh ideas, pressed daily</h3>
+              <div class="pager"><i class="on"></i><i></i><i></i><i></i></div>
+              <a class="btn ink lg" style="width:100%" href="#screens">Start pressing</a>
+              <span class="t-small" style="margin-bottom:6px">Have an account? <b style="color:var(--ink)">Log in</b></span>
+            </div>
+            <i class="homebar"></i>
+          </div></div>
+
+          <div class="phone rim" data-tilt data-reveal style="--i:1"><div class="scr force-dark">
+            <i class="isle"></i>
+            <div class="status"><span>9:41</span><span class="r"><span class="ic">signal_cellular_alt</span><span class="ic">wifi</span><span class="ic">battery_full</span></span></div>
+            <div class="app-head"><span class="wordmark metal-text">Juice</span><span class="row" style="gap:8px"><button class="btn icon glass rim" aria-label="Settings"><span class="ic fill">settings</span></button><button class="btn icon glass rim" aria-label="Notifications"><span class="ic fill">notifications</span></button></span></div>
+            <div class="stack pad" style="--gap:14px;margin-top:6px">
+              <div class="t-title">Good morning, Nikit</div>
+              <div class="mini-composer rim live"><span class="grow">Ask Juice</span><span class="ic">attach_file</span><button class="btn gel icon rim" aria-label="Send"><span class="ic">arrow_upward</span></button></div>
+              <div class="row-sec"><span>Blends</span><span class="ic">more_horiz</span></div>
+              <div class="row" style="gap:12px">
+                <span class="av l orb berry flat"><i class="st"></i></span><span class="av l orb sun flat"><i class="st" style="background:var(--fruit)"></i></span><span class="av l orb leaf flat"><i class="st" style="background:var(--sun)"></i></span><button class="btn icon soft" style="--bh:64px" aria-label="New blend"><span class="ic">add</span></button>
+              </div>
+              <div class="proj"><b>Onboarding</b><span>Tue 12, 12:45 PM</span><span class="ic more">more_vert</span><i class="orb" style="margin-top:34px;visibility:hidden"></i><span class="orb flat"></span></div>
+              <div class="proj"><b>Release notes</b><span>Tue 12, 12:45 PM</span><span class="ic more">more_vert</span><span class="orb berry flat"></span><i style="height:30px"></i></div>
+            </div>
+            <nav class="dock rim live" aria-label="App">
+              <button aria-current="page"><span class="ic tog">home</span>Home</button><button><span class="ic tog">folder</span>Projects</button><button><span class="ic tog">water_drop</span>Blends</button><button><span class="ic tog">person</span>Me</button>
+            </nav>
+            <i class="homebar"></i>
+          </div></div>
+
+          <div class="phone rim" data-tilt data-reveal style="--i:2"><div class="scr">
+            <i class="isle"></i>
+            <div class="status"><span>9:41</span><span class="r"><span class="ic">signal_cellular_alt</span><span class="ic">wifi</span><span class="ic">battery_full</span></span></div>
+            <div class="app-head"><button class="btn icon" aria-label="Back"><span class="ic">arrow_back</span></button><b class="t-title">Release notes</b><button class="btn icon" aria-label="More"><span class="ic">more_vert</span></button></div>
+            <div class="stack pad grow" style="--gap:10px;margin-top:10px;overflow:hidden">
+              <div class="bubble me">Write release notes for 2.4</div>
+              <div class="bubble ai">Added blends, faster search, and a calmer home. Fixed five crashes.</div>
+              <div class="bubble me">Shorter</div>
+              <div class="bubble ai"><span class="typing"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="pad" style="padding-bottom:26px">
+              <div class="composer rim live on" style="border-radius:var(--r-2xl)"><div class="cbar" style="padding:6px 4px 6px 12px"><span class="grow t-body" style="color:var(--ink-3)">Ask Juice</span><button class="btn icon ghost sm" aria-label="Attach"><span class="ic">add</span></button><button class="btn icon gel rim" aria-label="Send"><span class="ic">arrow_upward</span></button></div></div>
+            </div>
+            <i class="homebar"></i>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tokens">
+      <div class="shell stack" style="--gap:var(--sp-12)">
+        <div class="sec-head" style="margin:0" data-reveal><h2 class="h2">Tokens</h2><a class="btn line" href="JUICE.md">Agent contract<span class="ic">arrow_outward</span></a></div>
+        <div class="ramp" id="ramp" data-reveal></div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));--gap:var(--sp-8)">
+          <div class="stack" data-reveal>
+            <span class="cell-title">Type</span>
+            <div class="type-row"><span class="display" style="font-size:72px">Aa</span><span class="t-mono">700 / -.065em</span></div>
+            <div class="type-row"><span class="h2" style="font-size:36px">Poppins</span><span class="t-mono">650 / -.04em</span></div>
+            <div class="type-row"><span class="serif" style="font-size:40px">Instrument Serif</span><span class="t-mono">italic accent</span></div>
+            <div class="type-row"><span class="t-body">Body, 15 over 24</span><span class="t-mono">400</span></div>
+          </div>
+          <div class="stack" data-reveal style="--i:1">
+            <span class="cell-title">Radius</span>
+            <div class="radii"><div style="border-radius:8px">8</div><div style="border-radius:16px">16</div><div style="border-radius:22px">22</div><div style="border-radius:28px">28</div><div style="border-radius:36px">36</div><div style="border-radius:48px">48</div><div style="border-radius:50%">60</div></div>
+            <span class="cell-title" style="margin-top:12px">Motion</span>
+            <div class="row"><div class="orb metal flat" style="--s:44px;transition:translate .9s var(--spring)" id="spring-orb"></div><button class="btn line sm" id="spring-btn"><span class="ic">replay</span>Spring</button></div>
+          </div>
+        </div>
+        <pre class="code" data-reveal>&lt;html data-theme="dark" data-flavor="mango"&gt;
+.btn.gel   .btn.steel   .btn.ink   .btn.glass   .btn.line
+.rim  .rim.live  .glass  .orb  .slice  .horizon
+background: var(--metal);  color: var(--ink);  border-radius: var(--r-xl);</pre>
+        <div class="rules" data-reveal>
+          <span class="chip">No box shadows</span><span class="chip">No emojis</span><span class="chip">No blue or purple gradients</span><span class="chip">No LIVE badges</span><span class="chip">Warm hues only</span><span class="chip">No rings on avatars</span><span class="chip">Springs, with reduced motion</span><span class="chip">Targets 44px</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="shell">
+        <div class="cta" data-reveal>
+          <div class="slice"><i class="flesh"></i></div>
+          <h2 class="h1" style="max-width:9ch">Take the kit</h2>
+          <div class="row wrap"><a class="btn ink lg" href="https://github.com/NikitHamal/design">Source</a><a class="btn glass lg rim" href="../components.html">NDS components</a></div>
+        </div>
+        <footer class="foot"><span>Nikit Hamal</span><span>Juice, part of NDS</span></footer>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/juice.js"></script>
+</body>
+</html>
