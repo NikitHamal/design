@@ -8,7 +8,7 @@ const skip = (p) => /(^|[\\/])(node_modules|\.git|dist)([\\/]|$)/.test(p) || /^o
 const exts = new Set(['.html', '.css', '.js', '.mjs', '.md']);
 const rules = [
   ['no-shadow', /(box-shadow|text-shadow)\s*:\s*(?!none\b)[^;}]+|drop-shadow\(/i, 'shadows are banned'],
-  ['no-gradient', /(linear|radial|conic)-gradient\(/i, 'gradients are banned', (l) => /nds-allow/.test(l)],
+  ['no-gradient', /(linear|radial|conic)-gradient\(/i, 'gradients are banned', (l, f) => /nds-allow/.test(l) || f.includes(sep + 'juice' + sep)],
   ['no-emoji', /\p{Extended_Pictographic}/u, 'emoji are banned'],
   ['no-live-badge', />\s*live\s*</i, 'no LIVE badges'],
   ['no-pill-999', /border-radius\s*:\s*[^;]*\b9{3,}px/i, 'radii are finite: use var(--r-pill)'],

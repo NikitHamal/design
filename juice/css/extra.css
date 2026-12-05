@@ -26,7 +26,7 @@ section.block#kit::before, section.block#lab::before { content: ''; position: ab
 .lab-view { position: relative; min-height: 460px; border-radius: var(--r-3xl); overflow: hidden; display: grid; place-items: center; isolation: isolate; background: var(--lab-bg, var(--metal)); background-size: 100% 100%; }
 .lab-view::before { content: ''; position: absolute; inset: 0; background: var(--gloss); opacity: var(--lab-gloss, .5); z-index: 0; }
 .lab-sample { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.lab-word { font: 700 clamp(72px, 12vw, 168px)/.9 var(--font); letter-spacing: -.065em; color: oklch(.99 .01 95); mix-blend-mode: normal; text-shadow: none; -webkit-text-stroke: 0; }
+.lab-word { font: 700 clamp(72px, 12vw, 168px)/.9 var(--font); letter-spacing: -.065em; color: oklch(.99 .01 95); mix-blend-mode: normal; -webkit-text-stroke: 0; }
 .lab-btn { background: var(--lab-bg, var(--metal)); color: oklch(.2 .04 var(--lab-h, 60)); border: 2px solid oklch(1 0 0 / .85); }
 .lab-ctl { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-3xl); background: var(--glass); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); --rim: linear-gradient(155deg, var(--glass-line), transparent 40%, var(--fruit-300)); }
 .lab-ctl .seg { align-self: flex-start; flex-wrap: wrap; }
@@ -75,3 +75,15 @@ section.block#kit::before, section.block#lab::before { content: ''; position: ab
 .flavors { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .flavors { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .flavors { grid-template-columns: 1fr; } .flavor-card { min-height: 220px; } }
+.orb.leaf { height: auto; border-radius: 50%; } .orb.leaf::before { display: none; }
+.listbox { background-color: color-mix(in oklch, var(--s2) 97%, transparent); }
+.opt { white-space: nowrap; } .opt .lab { flex: 1; min-width: 0; }
+.select.up > .listbox, .select.wide > .listbox { min-width: 220px; }
+@media (max-width: 700px) {
+  .ramp { grid-template-columns: repeat(5, 1fr); } .sw { height: 72px; padding: 8px; }
+  .hero .display { font-size: 41vw; }
+  .fx-slice { right: -26%; top: 5%; width: 74vw; } .fx-straw { left: -4%; top: 44%; width: 38vw; } .fx-cherry { left: 40%; top: 60%; width: 30vw; } .fx-wedge { right: -4%; top: 47%; width: 40vw; }
+  .fx-d1 { right: 40%; top: 16%; } .fx-d2 { left: 8%; top: 36%; } .fx-d3 { right: 6%; top: 42%; }
+  .hero-core { padding-top: 138px; } .hero-cta { margin-top: 20px; }
+}
+.lab-ctl .seg { display: flex; flex-wrap: nowrap; align-self: stretch; } .lab-ctl .seg button { flex: 1; padding: 0 6px; }
