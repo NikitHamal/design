@@ -1,0 +1,59 @@
+/* Juice art: fruit built from gradients alone. Orbs, citrus slices, drops, leaves, horizon. */
+
+/* Orb: a lit sphere. Set --o1 (light), --o2 (body), --o3 (core shade), --s (size). */
+.orb { --o1: var(--fruit-100); --o2: var(--fruit); --o3: var(--fruit-700); --s: 120px; position: relative; width: var(--s); aspect-ratio: 1; border-radius: 50%; flex: none;
+  background:
+    radial-gradient(circle at 31% 22%, oklch(1 0 0 / .96) 0 3%, oklch(1 0 0 / .0) 10%),
+    radial-gradient(ellipse at 50% 112%, color-mix(in oklch, var(--o1) 75%, transparent) 0, transparent 52%),
+    radial-gradient(circle at 36% 30%, var(--o1) 0, var(--o2) 44%, var(--o3) 100%); }
+.orb::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; background: conic-gradient(from 210deg, transparent 0, oklch(1 0 0 / .32) 12%, transparent 30%, transparent 70%, oklch(1 0 0 / .14) 86%, transparent); mix-blend-mode: soft-light; }
+.orb.berry { --o1: oklch(.86 .1 28); --o2: oklch(.6 .24 25); --o3: oklch(.34 .16 22); }
+.orb.leaf { --o1: oklch(.92 .15 125); --o2: oklch(.7 .21 140); --o3: oklch(.36 .12 150); }
+.orb.sun { --o1: oklch(.98 .08 98); --o2: oklch(.87 .18 92); --o3: oklch(.62 .16 70); }
+.orb.cream { --o1: oklch(1 .01 90); --o2: oklch(.93 .04 85); --o3: oklch(.7 .07 70); }
+.orb.ink { --o1: oklch(.5 .02 var(--h)); --o2: oklch(.24 .015 var(--h)); --o3: oklch(.08 .01 var(--h)); }
+.orb.chrome { background:
+    radial-gradient(circle at 31% 20%, oklch(1 0 0) 0 3%, oklch(1 0 0 / 0) 9%),
+    linear-gradient(180deg, transparent 49%, oklch(0 0 0 / .28) 50%, transparent 78%),
+    conic-gradient(from 25deg, oklch(.98 0 0), oklch(.55 .01 var(--h)), oklch(.96 0 0), oklch(.36 .01 var(--h)), oklch(.9 0 0), oklch(.6 .01 var(--h)), oklch(.98 0 0)); }
+.orb.metal { background:
+    radial-gradient(circle at 31% 20%, oklch(1 0 0) 0 3%, oklch(1 0 0 / 0) 9%),
+    radial-gradient(circle at 50% 50%, transparent 52%, oklch(0 0 0 / .32) 100%),
+    conic-gradient(from 20deg, var(--fruit-50), var(--fruit-600), var(--fruit-100), var(--fruit-800), var(--fruit-200), var(--fruit-500), var(--fruit-50)); }
+.orb.flat::after { display: none; }
+
+/* Citrus slice: rind, pith, twelve segments, vesicle sparkle. Only the flesh turns. */
+.slice { --s: 440px; position: relative; width: var(--s); aspect-ratio: 1; border-radius: 50%; flex: none;
+  background: conic-gradient(from 30deg, var(--fruit-600), var(--fruit-300), var(--fruit-700), var(--fruit-200), var(--fruit-500), var(--fruit-800), var(--fruit-600)); }
+.slice::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(circle at 36% 28%, oklch(.995 .02 var(--h2)), oklch(.94 .06 var(--h2)) 62%, oklch(.84 .1 var(--h2))); }
+.slice .flesh { position: absolute; inset: 9%; border-radius: 50%; animation: spin 90s linear infinite;
+  background:
+    radial-gradient(circle at 50% 50%, oklch(.97 .05 var(--h2)) 0 5.5%, transparent 6%),
+    repeating-conic-gradient(from 0deg, oklch(.97 .05 var(--h2)) 0 2.6deg, transparent 2.6deg 30deg),
+    repeating-radial-gradient(circle at 50% 50%, oklch(1 0 0 / .16) 0 1.5px, transparent 1.5px 6px),
+    radial-gradient(circle at 50% 50%, var(--fruit-200) 0, var(--fruit) 48%, var(--fruit-500) 86%, var(--fruit-600) 100%); }
+.slice::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 22%, oklch(1 0 0 / .62), transparent 30%), radial-gradient(circle at 70% 82%, oklch(1 0 0 / .18), transparent 30%); mix-blend-mode: soft-light; }
+.slice.sm { --s: 120px; }
+
+/* Drop and leaf */
+.drop { --s: 44px; width: var(--s); aspect-ratio: 1; border-radius: 0 50% 50% 50%; rotate: 45deg; flex: none; background: radial-gradient(circle at 62% 62%, var(--fruit-100), var(--fruit) 55%, var(--fruit-600)); }
+.leaf { --s: 96px; width: var(--s); height: calc(var(--s) * .56); border-radius: 0 100% 0 100%; flex: none; position: relative; background: linear-gradient(135deg, oklch(.82 .2 135), var(--leaf) 45%, var(--leaf-deep)); }
+.leaf::before { content: ''; position: absolute; left: 6%; right: 8%; top: 50%; height: 1.5px; background: oklch(1 0 0 / .45); rotate: -28deg; transform-origin: left center; }
+
+/* Horizon: a metallic planet with ripple rings rising from the bottom of a hero */
+.horizon { position: absolute; left: 50%; bottom: 0; width: min(210vw, 2400px); aspect-ratio: 1; translate: -50% 76%; border-radius: 50%; overflow: hidden; pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 26px, oklch(1 0 0 / .13) 27px 28px); }
+.horizon .metal { position: absolute; inset: 0; z-index: -1; border-radius: 50%; animation: spin 70s linear infinite;
+  background: conic-gradient(from 0deg, var(--fruit-300), var(--fruit-700), var(--fruit-100), var(--fruit-500), var(--fruit-200), var(--fruit-800), var(--fruit-400, var(--fruit)), var(--fruit-300)); }
+.horizon { isolation: isolate; }
+.horizon::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse 50% 14% at 50% 0%, oklch(1 0 0 / .65), transparent 70%), radial-gradient(circle at 50% 0%, transparent 40%, oklch(0 0 0 / .22) 78%); }
+.horizon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; padding: 2px; background: linear-gradient(180deg, oklch(1 0 0 / .95), oklch(1 0 0 / 0) 7%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+
+/* Dot grid and spark particles */
+.dots { background: radial-gradient(circle, var(--line-2) 1.2px, transparent 1.7px) 0 0 / 16px 16px; }
+.sparks { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(circle at 12% 22%, oklch(1 0 0 / .9) 0 1.5px, transparent 2.5px), radial-gradient(circle at 78% 14%, oklch(1 0 0 / .8) 0 2px, transparent 3px),
+  radial-gradient(circle at 34% 64%, oklch(1 0 0 / .7) 0 1.5px, transparent 2.5px), radial-gradient(circle at 88% 58%, oklch(1 0 0 / .8) 0 1.5px, transparent 2.5px),
+  radial-gradient(circle at 56% 34%, oklch(1 0 0 / .7) 0 1px, transparent 2px), radial-gradient(circle at 6% 78%, oklch(1 0 0 / .7) 0 2px, transparent 3px);
+  animation: twinkle 4.5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }

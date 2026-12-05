@@ -19,7 +19,7 @@
 [data-flavor="watermelon"] { --h: 8; --h2: 145; --c: .2; }
 [data-flavor="peach"]      { --h: 46; --h2: 18; --c: .12; }
 
-:root {
+:root, [data-flavor] {
   --font: 'Poppins', system-ui, sans-serif; --serif: 'Instrument Serif', 'Playfair Display', Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Fruit ramp, derived from the flavor */
@@ -57,7 +57,7 @@
 }
 
 /* Light: sun-washed cream */
-html[data-theme="light"], html:not([data-theme]) {
+html[data-theme="light"], html:not([data-theme]), .force-light {
   color-scheme: light;
   --bg: oklch(.972 .018 var(--h2)); --bg-2: oklch(.94 .04 var(--h2));
   --s1: oklch(.995 .006 var(--h2)); --s2: oklch(.965 .022 var(--h2)); --s3: oklch(.935 .035 var(--h2));
@@ -69,7 +69,7 @@ html[data-theme="light"], html:not([data-theme]) {
   --rim: linear-gradient(150deg, oklch(1 0 0 / .95), oklch(1 0 0 / .3) 30%, var(--fruit-300) 62%, oklch(1 0 0 / .8));
   --orb-shade: .12;
 }
-html[data-theme="dark"] {
+html[data-theme="dark"], .force-dark {
   color-scheme: dark;
   --bg: oklch(.15 .018 var(--h)); --bg-2: oklch(.19 .03 var(--h));
   --s1: oklch(.2 .022 var(--h)); --s2: oklch(.245 .03 var(--h)); --s3: oklch(.29 .036 var(--h));
