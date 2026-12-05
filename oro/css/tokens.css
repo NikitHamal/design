@@ -1,0 +1,51 @@
+/* Oro design tokens, mirrored from core/designsystem (Color.kt, Type.kt, Tokens.kt, Shape.kt).
+   Change a value here and in Kotlin together. */
+@font-face { font-family: 'Poppins'; font-weight: 400; src: url('../assets/fonts/Poppins-Regular.ttf'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; src: url('../assets/fonts/Poppins-Medium.ttf'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; src: url('../assets/fonts/Poppins-SemiBold.ttf'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; src: url('../assets/fonts/Poppins-Bold.ttf'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; src: url('../assets/fonts/JetBrainsMono.ttf'); }
+
+:root, [data-theme="light"] {
+  --primary: #151515; --on-primary: #FFFFFF; --primary-container: #E4E4E4; --on-primary-container: #111111;
+  --secondary: #555555; --secondary-container: #EFEFEF; --on-secondary-container: #1C1C1C;
+  --error: #D93F3F; --on-error: #FFFFFF; --error-container: #FBE3E3; --on-error-container: #5C1414;
+  --background: #F8F8F8; --on-background: #111111; --surface: #F8F8F8; --on-surface: #111111;
+  --surface-variant: #EFEFEF; --on-surface-variant: #626262; --outline: #838383; --outline-variant: #D7D7D7;
+  --inverse-surface: #1C1C1C; --inverse-on-surface: #EFEFEF; --inverse-primary: #DDDDDD;
+  --sc-lowest: #FFFFFF; --sc-low: #F2F2F2; --sc: #ECECEC; --sc-high: #E4E4E4; --sc-highest: #DADADA;
+  --user-bubble: #151515; --user-text: #FFFFFF; --scrim: rgba(17,17,17,.32);
+  --orobi-skin: #1A1F4A; --orobi-eye: #FDDFC6;
+}
+[data-theme="dark"] {
+  --primary: #F4F4F4; --on-primary: #0D0D0D; --primary-container: #303030; --on-primary-container: #EBEBEB;
+  --secondary: #A2A2A2; --secondary-container: #282828; --on-secondary-container: #E5E5E5;
+  --error: #FF6B6B; --on-error: #3D0B0B; --error-container: #5C1717; --on-error-container: #FFDADA;
+  --background: #000000; --on-background: #E6E6E6; --surface: #000000; --on-surface: #E6E6E6;
+  --surface-variant: #282828; --on-surface-variant: #A2A2A2; --outline: #737373; --outline-variant: #303030;
+  --inverse-surface: #EBEBEB; --inverse-on-surface: #1C1C1C; --inverse-primary: #414141;
+  --sc-lowest: #000000; --sc-low: #151515; --sc: #1C1C1C; --sc-high: #282828; --sc-highest: #323232;
+  --user-bubble: #EBEBEB; --user-text: #0D0D0D; --scrim: rgba(0,0,0,.55);
+  --orobi-skin: #FDDFC6; --orobi-eye: #1A1F4A;
+}
+:root {
+  --peach: #FDDFC6; --magenta: #F800F8; --ink: #1A1F4A; --apricot: #FFB38A; --success: #3DDC97;
+  /* Space */ --xxs: 2px; --xs: 4px; --sm: 8px; --md: 12px; --lg: 16px; --xl: 24px; --xxl: 32px;
+  /* Corners */ --r-tiny: 4px; --r-small: 8px; --r-medium: 12px; --r-large: 16px; --r-xlarge: 24px; --r-xxl: 28px; --r-pill: 999px;
+  /* Sizes */ --touch: 48px; --icon-s: 16px; --icon: 20px; --icon-l: 24px; --avatar: 32px; --avatar-l: 40px;
+  --font: 'Poppins', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --emph: cubic-bezier(.05,.7,.1,1); --std: cubic-bezier(.2,0,0,1);
+}
+/* Type scale (Type.kt): size / line height / tracking */
+.t-display-s { font: 400 36px/44px var(--font); } .t-headline-s { font: 500 24px/32px var(--font); }
+.t-title-l { font: 600 22px/28px var(--font); } .t-title-l-e { font: 700 22px/28px var(--font); }
+.t-title-m { font: 500 16px/24px var(--font); letter-spacing: .15px; } .t-title-m-e { font: 600 16px/24px var(--font); letter-spacing: .1px; }
+.t-title-s { font: 500 14px/20px var(--font); letter-spacing: .1px; } .t-title-s-e { font: 600 14px/20px var(--font); }
+.t-body-l { font: 400 16px/24px var(--font); letter-spacing: .5px; } .t-body-l-e { font: 500 16px/24px var(--font); letter-spacing: .4px; }
+.t-body-m { font: 400 14px/20px var(--font); letter-spacing: .25px; } .t-body-m-e { font: 500 14px/20px var(--font); }
+.t-body-s { font: 400 12px/16px var(--font); letter-spacing: .4px; }
+.t-label-l { font: 500 14px/20px var(--font); letter-spacing: .1px; } .t-label-l-e { font: 600 14px/20px var(--font); }
+.t-label-m { font: 500 12px/16px var(--font); letter-spacing: .5px; } .t-label-m-e { font: 600 12px/16px var(--font); }
+.t-label-s { font: 500 11px/16px var(--font); letter-spacing: .5px; } .t-label-s-e { font: 600 11px/16px var(--font); letter-spacing: 1.2px; text-transform: uppercase; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--on-surface-variant); } .err { color: var(--error); } .primary { color: var(--primary); }

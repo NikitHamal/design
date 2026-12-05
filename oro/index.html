@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>StormyWeb — Oro, in HTML</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="stylesheet" href="css/tokens.css?v=1796191820">
+  <link rel="stylesheet" href="css/components.css?v=1796191820">
+  <link rel="stylesheet" href="css/screens.css?v=1796191820">
+  <link rel="stylesheet" href="css/concepts.css?v=1796191820">
+  <script src="js/ui/avatars.js?v=1796191820"></script>
+</head>
+<body>
+  <div class="stage">
+    <div class="toolbar">
+      <select id="jump" aria-label="Jump to screen"></select>
+      <button id="theme">Dark</button>
+      <button id="back">Back</button>
+      <button id="fit">Fit</button>
+    </div>
+    <div class="fit"><div class="device" id="device">
+      <div class="display" id="display" data-theme="dark">
+        <div class="statusbar"><span>9:41</span><span>▂▄▆ ▮</span></div>
+        <div class="app" id="app"></div>
+      </div>
+    </div></div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
