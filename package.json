@@ -1,0 +1,12 @@
+{
+  "name": "nds",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shapes": "node tools/gen-shapes.mjs",
+    "tokens": "node tools/export-tokens.mjs",
+    "lint": "node tools/lint.mjs",
+    "check": "node tools/gen-shapes.mjs && node tools/export-tokens.mjs && node tools/lint.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

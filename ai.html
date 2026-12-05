@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agent contract · NDS</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shapes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/data.css">
+  <style>
+    .doc pre { white-space: pre-wrap; word-break: break-word; max-height: 70dvh; overflow: auto; font: 400 13px/22px var(--mono); padding: var(--sp-5); }
+    .patterns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); }
+    .pat { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-xl); background: var(--sc-low); font: 500 14px/20px var(--font); }
+    .pat .ic { color: var(--error); }
+  </style>
+</head>
+<body data-page="ai">
+  <main class="page col-dir stack gap-6">
+    <h1 class="t-headline-l">Agent contract</h1>
+    <div class="row wrap"><div class="switcher" data-single id="tabs"><button aria-selected="true" data-doc="ai/DESIGN.md">Contract</button><button aria-selected="false" data-doc="ai/RUBRIC.md">Rubric</button><button aria-selected="false" data-doc="dist/tokens.json">Tokens</button></div><span class="grow"></span><button class="btn filled" id="copy"><span class="ic">content_copy</span>Copy</button><a class="btn outlined" id="raw" href="ai/DESIGN.md">Raw</a></div>
+    <div class="code doc"><pre id="out">Loading</pre></div>
+    <h2 class="t-headline-s">Rejected on sight</h2>
+    <div class="patterns">
+      <div class="pat"><span class="ic">block</span>Uppercase label above a heading</div>
+      <div class="pat"><span class="ic">block</span>Italic word in a headline</div>
+      <div class="pat"><span class="ic">block</span>Numbered sections</div>
+      <div class="pat"><span class="ic">block</span>Everything in a card</div>
+      <div class="pat"><span class="ic">block</span>Arrow on every button</div>
+      <div class="pat"><span class="ic">block</span>Glow behind the hero</div>
+      <div class="pat"><span class="ic">block</span>Slogan headlines</div>
+      <div class="pat"><span class="ic">block</span>Shadows and gradients</div>
+    </div>
+  </main>
+  <script type="module" src="js/site.js"></script>
+  <script type="module">
+    const out = document.getElementById('out'), raw = document.getElementById('raw');
+    let text = '';
+    const load = async (path) => { out.textContent = 'Loading'; raw.href = path; try { text = await (await fetch(path)).text(); } catch { text = 'Could not load ' + path; } out.textContent = text; };
+    document.addEventListener('nds:select', (e) => { const p = e.detail.dataset.doc; if (p) load(p); });
+    document.getElementById('copy').onclick = () => navigator.clipboard.writeText(text).then(() => NDS.toast('Copied'));
+    load('ai/DESIGN.md');
+  </script>
+</body>
+</html>
