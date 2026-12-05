@@ -1,0 +1,45 @@
+/* Overlays: dialog, bottom sheet, menu, snackbar. Floating = --float + 1px --float-line. No shadow, no blur. */
+
+dialog { border: 0; padding: 0; background: transparent; color: var(--on-surface); max-width: none; max-height: none; overflow: visible; }
+dialog::backdrop { background: var(--scrim); opacity: 0; transition: opacity .25s, display .25s allow-discrete, overlay .25s allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+
+.dialog { width: min(calc(100vw - 32px), 440px); max-height: calc(100dvh - 48px); display: none; flex-direction: column; background: var(--float); border: 1px solid var(--float-line); border-radius: var(--r-3xl); padding: var(--sp-6); gap: var(--sp-4);
+  opacity: 0; transform: scale(.94) translateY(8px); transition: opacity .2s, transform var(--t-spring) var(--spring), display .2s allow-discrete, overlay .2s allow-discrete; }
+.dialog[open] { display: flex; opacity: 1; transform: none; }
+@starting-style { .dialog[open] { opacity: 0; transform: scale(.94) translateY(8px); } }
+.dialog .head { display: flex; align-items: center; gap: var(--sp-3); } .dialog .head h2 { flex: 1; font: 600 18px/24px var(--font); letter-spacing: -.01em; }
+.dialog .body { overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--sp-3); }
+.dialog .actions { display: flex; justify-content: flex-end; gap: var(--sp-2); flex-wrap: wrap; }
+.dialog.wide { width: min(calc(100vw - 32px), 640px); }
+
+.sheet { width: 100%; max-width: 640px; max-height: 92dvh; margin: auto auto 0; display: none; flex-direction: column; background: var(--float); border: 1px solid var(--float-line); border-bottom: 0; border-radius: var(--r-3xl) var(--r-3xl) 0 0; padding: 0 0 var(--sp-4);
+  transform: translateY(100%); transition: transform var(--t-spring-soft) var(--emph), display .3s allow-discrete, overlay .3s allow-discrete; }
+.sheet[open] { display: flex; transform: none; }
+@starting-style { .sheet[open] { transform: translateY(100%); } }
+.sheet .handle { width: 32px; height: 4px; border-radius: 2px; background: var(--outline); opacity: .6; margin: 12px auto 8px; flex: none; }
+.sheet .body { overflow-y: auto; padding: 0 var(--sp-6); scrollbar-width: none; display: flex; flex-direction: column; gap: var(--sp-3); }
+.sheet .head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-6) var(--sp-4); } .sheet .head h2 { flex: 1; font: 600 18px/24px var(--font); }
+.sheet .actions { display: flex; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) 0; } .sheet .actions .btn { flex: 1; }
+.action { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-xl); background: var(--sc); width: 100%; text-align: left; font: 500 14px/20px var(--font); transition: transform .4s var(--spring), border-radius var(--t-spring) var(--spring); } .action:active { transform: scale(.985); border-radius: var(--r-lg); } .action.destructive { color: var(--error); }
+@media (max-width: 599px) {
+  .dialog { width: 100%; max-width: 640px; margin: auto auto 0; border-radius: var(--r-3xl) var(--r-3xl) 0 0; border-bottom: 0; padding-bottom: var(--sp-8); transform: translateY(100%); }
+  .dialog[open] { transform: none; } @starting-style { .dialog[open] { transform: translateY(100%); opacity: 1; } }
+}
+
+/* Menu: popover positioned by NDS.menu */
+.menu { position: fixed; margin: 0; inset: auto; min-width: 200px; max-width: 320px; padding: var(--sp-2); display: none; flex-direction: column; gap: 2px; background: var(--float); border: 1px solid var(--float-line); border-radius: var(--r-xl); color: var(--on-surface);
+  opacity: 0; transform: scale(.96) translateY(-4px); transform-origin: top left; transition: opacity .15s, transform var(--t-spring-fast) var(--spring), display .15s allow-discrete, overlay .15s allow-discrete; }
+.menu:popover-open { display: flex; opacity: 1; transform: none; }
+@starting-style { .menu:popover-open { opacity: 0; transform: scale(.96) translateY(-4px); } }
+.menu-item { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--r-md); font: 500 14px/20px var(--font); text-align: left; width: 100%; color: var(--on-surface); }
+.menu-item .ic { color: var(--on-surface-variant); } .menu-item.destructive, .menu-item.destructive .ic { color: var(--error); } .menu-item .kbd { margin-left: auto; }
+.menu-item[aria-checked="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.menu hr { border: 0; height: 1px; background: var(--outline-variant); margin: var(--sp-1) var(--sp-2); }
+
+/* Snackbar and toast */
+.toasts { position: fixed; left: var(--sp-4); right: var(--sp-4); bottom: var(--sp-4); display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); z-index: 200; pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; max-width: 480px; width: 100%; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--inverse-surface); color: var(--inverse-on-surface); font: 400 14px/20px var(--font); animation: nds-rise .45s var(--spring) both; }
+.toast .btn { color: var(--inverse-primary); height: 32px; margin: -4px -8px -4px auto; }
+.toast.out { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }

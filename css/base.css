@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block');
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--outline-variant) transparent; }
+body { min-height: 100dvh; background: var(--surface); color: var(--on-surface); font: 400 14px/20px var(--font); letter-spacing: .2px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img, svg, video { display: block; max-width: 100%; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+dialog { margin: auto; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+::selection { background: var(--primary-container); color: var(--on-primary-container); }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Icons: Material Symbols Rounded */
+.ic { font-family: 'Material Symbols Rounded'; font-weight: 400; font-style: normal; font-size: var(--icon); line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; flex: none; user-select: none;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; transition: font-variation-settings .25s var(--std); }
+.ic.s { font-size: var(--icon-s); } .ic.l { font-size: var(--icon-l); } .ic.xl { font-size: 32px; }
+.ic.fill, [aria-pressed="true"] > .ic.tog, [aria-selected="true"] > .ic.tog { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+/* Layout */
+.page { width: 100%; max-width: var(--col-shell); margin: 0 auto; padding: var(--sp-5) var(--gutter) var(--sp-24); }
+.col-form { max-width: var(--col-form); margin-inline: auto; } .col-detail { max-width: var(--col-detail); margin-inline: auto; } .col-dir { max-width: var(--col-dir); margin-inline: auto; }
+.stack { display: flex; flex-direction: column; gap: var(--gap, var(--sp-4)); }
+.row { display: flex; align-items: center; gap: var(--gap, var(--sp-3)); }
+.wrap { flex-wrap: wrap; } .grow { flex: 1; min-width: 0; } .end { margin-left: auto; } .center { justify-content: center; }
+.grid { display: grid; gap: var(--gap, var(--sp-4)); grid-template-columns: repeat(auto-fill, minmax(var(--min, 240px), 1fr)); }
+.one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.gap-1 { --gap: 4px; } .gap-2 { --gap: 8px; } .gap-3 { --gap: 12px; } .gap-4 { --gap: 16px; } .gap-6 { --gap: 24px; } .gap-8 { --gap: 32px; }
+.scroll-x { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; } .scroll-x::-webkit-scrollbar { display: none; }
+.hr { height: 1px; background: var(--outline-variant); border: 0; margin: 0; }
+
+/* Surfaces: separation is tone, a 1px hairline and shape. Never shadow. */
+.surface { background: var(--surface); }
+.card { background: var(--sc-lowest); border: 1px solid var(--outline-variant); border-radius: var(--r-3xl); padding: var(--sp-5); }
+.card.tonal { background: var(--sc-low); border-color: transparent; }
+.card.flat { border: 0; }
+.tile { background: var(--sc-low); border-radius: var(--r-xl); padding: var(--sp-3) var(--sp-4); }
+.float { background: var(--float); border: 1px solid var(--float-line); }
+@media (hover: hover) { a.card, button.card, .card.tap { transition: border-color .2s, border-radius var(--t-spring) var(--spring), transform .4s var(--spring); } a.card:hover, button.card:hover, .card.tap:hover { border-color: var(--primary); border-radius: var(--r-4xl); } }
+.card.tap:active, a.card:active, button.card:active { transform: scale(.985); transition-duration: .12s; }
+
+/* Expressive shapes: clip-path silhouettes, so a shaped element never has a stroke */
+.shape { clip-path: var(--shape, var(--shape-cookie)); transition: clip-path var(--t-spring-soft) var(--spring); }
+[data-shape="circle"] { --shape: var(--shape-circle); --alt: var(--shape-cookie); }
+[data-shape="cookie"] { --shape: var(--shape-cookie); --alt: var(--shape-flower); }
+[data-shape="sunny"] { --shape: var(--shape-sunny); --alt: var(--shape-burst); }
+[data-shape="flower"] { --shape: var(--shape-flower); --alt: var(--shape-clover); }
+[data-shape="clover"] { --shape: var(--shape-clover); --alt: var(--shape-cookie); }
+[data-shape="burst"] { --shape: var(--shape-burst); --alt: var(--shape-sunny); }
+[data-shape="pebble"] { --shape: var(--shape-pebble); --alt: var(--shape-squircle); }
+[data-shape="squircle"] { --shape: var(--shape-squircle); --alt: var(--shape-circle); }
+[data-shape="gem"] { --shape: var(--shape-gem); --alt: var(--shape-arch); }
+[data-shape="arch"] { --shape: var(--shape-arch); --alt: var(--shape-pebble); }
+@media (hover: hover) { .shape.morph:hover, a:hover > .shape.morph, button:hover > .shape.morph, .card:hover .shape.morph { clip-path: var(--alt, var(--shape-flower)); } }
+[data-tone="0"] { --av-fill: var(--secondary-container); --av-ink: var(--on-secondary-container); }
+[data-tone="1"] { --av-fill: var(--primary-container); --av-ink: var(--on-primary-container); }
+[data-tone="2"] { --av-fill: var(--tertiary-container); --av-ink: var(--on-tertiary-container); }
+[data-tone="3"] { --av-fill: var(--primary); --av-ink: var(--on-primary); }
+
+/* Avatar: shape and tone from a stable hash of the name (NDS.avatar). No ring, no stroke. */
+.avatar { --sz: 40px; width: var(--sz); height: var(--sz); display: inline-grid; place-items: center; flex: none; background: var(--av-fill, var(--sc-highest)); color: var(--av-ink, var(--on-surface-variant)); font: 600 calc(var(--sz) * .36)/1 var(--font); letter-spacing: 0; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar.s { --sz: 28px; } .avatar.l { --sz: 56px; } .avatar.xl { --sz: 84px; }
+.avatar-stack { display: flex; } .avatar-stack .avatar { margin-left: -8px; } .avatar-stack .avatar:first-child { margin-left: 0; }
+
+/* Glyph tile: stands in for a logo */
+.glyph { --sz: 48px; width: var(--sz); height: var(--sz); display: inline-grid; place-items: center; flex: none; border-radius: calc(var(--sz) / 3); background: var(--primary-container); color: var(--on-primary-container); }
+.glyph.l { --sz: 56px; } .glyph.xl { --sz: 84px; } .glyph.s { --sz: 36px; }
+
+/* Morphing loader: cookie, sunny, flower, clover. Never a spinner ring. */
+@keyframes nds-morph { 0%, 100% { clip-path: var(--shape-cookie); transform: rotate(0); } 25% { clip-path: var(--shape-sunny); transform: rotate(90deg); } 50% { clip-path: var(--shape-flower); transform: rotate(180deg); } 75% { clip-path: var(--shape-clover); transform: rotate(270deg); } }
+.loader { --sz: 24px; width: var(--sz); height: var(--sz); background: var(--primary); display: inline-block; flex: none; animation: nds-morph 3.2s var(--ease-io) infinite; }
+.loader.s { --sz: 16px; } .loader.l { --sz: 40px; } .loader.on-fill { background: currentColor; }
+
+/* Motion */
+@keyframes nds-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: nds-rise .6s var(--spring) both; }
+.rise:nth-child(2) { animation-delay: 40ms; } .rise:nth-child(3) { animation-delay: 80ms; } .rise:nth-child(4) { animation-delay: 120ms; } .rise:nth-child(5) { animation-delay: 160ms; } .rise:nth-child(6) { animation-delay: 200ms; }
+@keyframes nds-pulse { 50% { opacity: .5; } }
+.skeleton { background: var(--sc-high); border-radius: var(--r-sm); min-height: 12px; animation: nds-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .loader { animation: none; }
+}

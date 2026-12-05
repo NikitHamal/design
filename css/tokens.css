@@ -1,0 +1,175 @@
+/* NDS tokens. One role vocabulary, many palettes.
+   Palettes: oro (mono, default), neb (M3X blue), ember, moss, citrus, rose, teal (generated from --h and --c).
+   Mode: data-theme="light" | "dark" on the same element as data-palette, or on any ancestor.
+   Never hard-code a colour. A fill and its label are always a role pair. */
+
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('../fonts/Poppins-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('../fonts/Poppins-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('../fonts/Poppins-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('../fonts/Poppins-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: swap; src: url('../fonts/JetBrainsMono.ttf') format('truetype'); }
+
+/* ---------- Palette: oro (mirrors Oro core/designsystem Color.kt) ---------- */
+:root, [data-palette="oro"] {
+  color-scheme: light;
+  --primary: #151515; --on-primary: #FFFFFF; --primary-container: #E4E4E4; --on-primary-container: #111111;
+  --secondary: #555555; --on-secondary: #FFFFFF; --secondary-container: #EFEFEF; --on-secondary-container: #1C1C1C;
+  --tertiary: #3A3A3A; --on-tertiary: #FFFFFF; --tertiary-container: #E4E4E4; --on-tertiary-container: #1C1C1C;
+  --error: #D93F3F; --on-error: #FFFFFF; --error-container: #FBE3E3; --on-error-container: #5C1414;
+  --background: #F8F8F8; --on-background: #111111; --surface: #F8F8F8; --on-surface: #111111;
+  --surface-variant: #EFEFEF; --on-surface-variant: #626262; --outline: #838383; --outline-variant: #D7D7D7;
+  --inverse-surface: #1C1C1C; --inverse-on-surface: #EFEFEF; --inverse-primary: #DDDDDD;
+  --sc-lowest: #FFFFFF; --sc-low: #F2F2F2; --sc: #ECECEC; --sc-high: #E4E4E4; --sc-highest: #DADADA;
+  --float: #FFFFFF; --float-line: #D7D7D7; --field: #FFFFFF; --field-line: #AFAFAF;
+  --scrim: rgba(17,17,17,.32);
+}
+[data-palette="oro"][data-theme="dark"], [data-theme="dark"]:not([data-palette]) {
+  color-scheme: dark;
+  --primary: #F4F4F4; --on-primary: #0D0D0D; --primary-container: #303030; --on-primary-container: #EBEBEB;
+  --secondary: #A2A2A2; --on-secondary: #121212; --secondary-container: #282828; --on-secondary-container: #E5E5E5;
+  --tertiary: #BDBDBD; --on-tertiary: #121212; --tertiary-container: #303030; --on-tertiary-container: #E5E5E5;
+  --error: #FF6B6B; --on-error: #3D0B0B; --error-container: #5C1717; --on-error-container: #FFDADA;
+  --background: #000000; --on-background: #E6E6E6; --surface: #000000; --on-surface: #E6E6E6;
+  --surface-variant: #282828; --on-surface-variant: #A2A2A2; --outline: #737373; --outline-variant: #303030;
+  --inverse-surface: #EBEBEB; --inverse-on-surface: #1C1C1C; --inverse-primary: #414141;
+  --sc-lowest: #000000; --sc-low: #151515; --sc: #1C1C1C; --sc-high: #282828; --sc-highest: #323232;
+  --float: #1C1C1C; --float-line: #303030; --field: #0D0D0D; --field-line: #4A4A4A;
+  --scrim: rgba(0,0,0,.55);
+}
+
+/* ---------- Palette: neb (mirrors NEBians M3X tokens.css) ---------- */
+[data-palette="neb"] {
+  color-scheme: light;
+  --primary: #0058df; --on-primary: #ffffff; --primary-container: #dbe4ff; --on-primary-container: #001a52;
+  --secondary: #485a80; --on-secondary: #ffffff; --secondary-container: #dfe7fa; --on-secondary-container: #0f1c3b;
+  --tertiary: #006782; --on-tertiary: #ffffff; --tertiary-container: #c6ecff; --on-tertiary-container: #001f2a;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #8c0009;
+  --background: #f6f8ff; --on-background: #0b1530; --surface: #f6f8ff; --on-surface: #0b1530;
+  --surface-variant: #e1e8f8; --on-surface-variant: #414b66; --outline: #707a96; --outline-variant: #c6d0ea;
+  --inverse-surface: #1f2840; --inverse-on-surface: #edf1fc; --inverse-primary: #b2c5ff;
+  --sc-lowest: #ffffff; --sc-low: #f0f4fe; --sc: #e9eefb; --sc-high: #e2e8f7; --sc-highest: #dae1f3;
+  --float: #ffffff; --float-line: #d3dbef; --field: #ffffff; --field-line: #9aa3bd;
+  --scrim: color-mix(in srgb, #0b1530 40%, transparent);
+}
+[data-palette="neb"][data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #b6c4ff; --on-primary: #002780; --primary-container: #00389f; --on-primary-container: #dce1ff;
+  --secondary: #c0c6dc; --on-secondary: #2a3042; --secondary-container: #404659; --on-secondary-container: #dce1f9;
+  --tertiary: #e2bbdb; --on-tertiary: #422740; --tertiary-container: #5b3d57; --on-tertiary-container: #ffd7f5;
+  --error: #ffb4ab; --on-error: #690005; --error-container: #93000a; --on-error-container: #ffdad6;
+  --background: #121318; --on-background: #e4e1e9; --surface: #121318; --on-surface: #e4e1e9;
+  --surface-variant: #45464f; --on-surface-variant: #c6c6d0; --outline: #8f909a; --outline-variant: #45464f;
+  --inverse-surface: #e4e1e9; --inverse-on-surface: #303036; --inverse-primary: #004bd4;
+  --sc-lowest: #0d0e13; --sc-low: #1b1b21; --sc: #1f1f25; --sc-high: #292a2f; --sc-highest: #2e2f36;
+  --float: #25262c; --float-line: #45464f; --field: #0d0e13; --field-line: #5b5c66;
+  --scrim: rgba(0,0,0,.55);
+}
+
+/* ---------- Generated palettes: set hue and chroma, every role follows ---------- */
+[data-palette="ember"] { --h: 42;  --c: .15; }
+[data-palette="moss"]  { --h: 145; --c: .12; }
+[data-palette="citrus"]{ --h: 98;  --c: .14; }
+[data-palette="rose"]  { --h: 12;  --c: .16; }
+[data-palette="teal"]  { --h: 192; --c: .11; }
+:is([data-palette="ember"], [data-palette="moss"], [data-palette="citrus"], [data-palette="rose"], [data-palette="teal"]) {
+  color-scheme: light;
+  --primary: oklch(.46 var(--c) var(--h)); --on-primary: oklch(.99 .01 var(--h));
+  --primary-container: oklch(.92 calc(var(--c) * .4) var(--h)); --on-primary-container: oklch(.24 calc(var(--c) * .8) var(--h));
+  --secondary: oklch(.48 calc(var(--c) * .3) var(--h)); --on-secondary: oklch(.99 .01 var(--h));
+  --secondary-container: oklch(.94 calc(var(--c) * .2) var(--h)); --on-secondary-container: oklch(.23 calc(var(--c) * .3) var(--h));
+  --tertiary: oklch(.46 calc(var(--c) * .8) calc(var(--h) + 62)); --on-tertiary: oklch(.99 .01 var(--h));
+  --tertiary-container: oklch(.92 calc(var(--c) * .4) calc(var(--h) + 62)); --on-tertiary-container: oklch(.24 calc(var(--c) * .7) calc(var(--h) + 62));
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #8c0009;
+  --background: oklch(.985 calc(var(--c) * .05) var(--h)); --on-background: oklch(.2 calc(var(--c) * .15) var(--h));
+  --surface: oklch(.985 calc(var(--c) * .05) var(--h)); --on-surface: oklch(.2 calc(var(--c) * .15) var(--h));
+  --surface-variant: oklch(.94 calc(var(--c) * .15) var(--h)); --on-surface-variant: oklch(.44 calc(var(--c) * .15) var(--h));
+  --outline: oklch(.58 calc(var(--c) * .15) var(--h)); --outline-variant: oklch(.88 calc(var(--c) * .12) var(--h));
+  --inverse-surface: oklch(.26 calc(var(--c) * .15) var(--h)); --inverse-on-surface: oklch(.95 calc(var(--c) * .05) var(--h));
+  --inverse-primary: oklch(.8 calc(var(--c) * .9) var(--h));
+  --sc-lowest: #ffffff; --sc-low: oklch(.965 calc(var(--c) * .07) var(--h)); --sc: oklch(.95 calc(var(--c) * .09) var(--h));
+  --sc-high: oklch(.935 calc(var(--c) * .1) var(--h)); --sc-highest: oklch(.915 calc(var(--c) * .11) var(--h));
+  --float: #ffffff; --float-line: oklch(.88 calc(var(--c) * .12) var(--h));
+  --field: #ffffff; --field-line: oklch(.7 calc(var(--c) * .12) var(--h));
+  --scrim: color-mix(in oklch, oklch(.2 .02 var(--h)) 40%, transparent);
+}
+:is([data-palette="ember"], [data-palette="moss"], [data-palette="citrus"], [data-palette="rose"], [data-palette="teal"])[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: oklch(.82 calc(var(--c) * .9) var(--h)); --on-primary: oklch(.26 calc(var(--c) * .8) var(--h));
+  --primary-container: oklch(.36 calc(var(--c) * .8) var(--h)); --on-primary-container: oklch(.92 calc(var(--c) * .35) var(--h));
+  --secondary: oklch(.8 calc(var(--c) * .25) var(--h)); --on-secondary: oklch(.26 calc(var(--c) * .25) var(--h));
+  --secondary-container: oklch(.34 calc(var(--c) * .2) var(--h)); --on-secondary-container: oklch(.92 calc(var(--c) * .12) var(--h));
+  --tertiary: oklch(.82 calc(var(--c) * .8) calc(var(--h) + 62)); --on-tertiary: oklch(.26 calc(var(--c) * .7) calc(var(--h) + 62));
+  --tertiary-container: oklch(.36 calc(var(--c) * .7) calc(var(--h) + 62)); --on-tertiary-container: oklch(.92 calc(var(--c) * .3) calc(var(--h) + 62));
+  --error: #ffb4ab; --on-error: #690005; --error-container: #93000a; --on-error-container: #ffdad6;
+  --background: oklch(.16 calc(var(--c) * .08) var(--h)); --on-background: oklch(.92 calc(var(--c) * .05) var(--h));
+  --surface: oklch(.16 calc(var(--c) * .08) var(--h)); --on-surface: oklch(.92 calc(var(--c) * .05) var(--h));
+  --surface-variant: oklch(.32 calc(var(--c) * .12) var(--h)); --on-surface-variant: oklch(.78 calc(var(--c) * .1) var(--h));
+  --outline: oklch(.6 calc(var(--c) * .12) var(--h)); --outline-variant: oklch(.32 calc(var(--c) * .1) var(--h));
+  --inverse-surface: oklch(.92 calc(var(--c) * .05) var(--h)); --inverse-on-surface: oklch(.26 calc(var(--c) * .08) var(--h));
+  --inverse-primary: oklch(.46 var(--c) var(--h));
+  --sc-lowest: oklch(.12 calc(var(--c) * .08) var(--h)); --sc-low: oklch(.19 calc(var(--c) * .09) var(--h)); --sc: oklch(.215 calc(var(--c) * .1) var(--h));
+  --sc-high: oklch(.255 calc(var(--c) * .1) var(--h)); --sc-highest: oklch(.295 calc(var(--c) * .1) var(--h));
+  --float: oklch(.235 calc(var(--c) * .1) var(--h)); --float-line: oklch(.32 calc(var(--c) * .1) var(--h));
+  --field: oklch(.13 calc(var(--c) * .08) var(--h)); --field-line: oklch(.46 calc(var(--c) * .1) var(--h));
+  --scrim: rgba(0,0,0,.55);
+}
+
+/* ---------- Status and data colours, shared by every palette ---------- */
+:root {
+  --success: #1f8a5b; --on-success: #ffffff; --success-container: #d5f3e4; --on-success-container: #0a3a24;
+  --warning: #a35f00; --on-warning: #ffffff; --warning-container: #ffe7bf; --on-warning-container: #3d2400;
+  --viz-1: oklch(.56 .16 255); --viz-2: oklch(.62 .12 192); --viz-3: oklch(.62 .15 150);
+  --viz-4: oklch(.74 .15 90);  --viz-5: oklch(.66 .17 48);  --viz-6: oklch(.6 .19 15);
+  --diff-add: #1f8a5b; --diff-del: #d93f3f;
+}
+[data-theme="dark"] {
+  --success: #4fd69b; --on-success: #04301d; --success-container: #0f4a30; --on-success-container: #c8f5de;
+  --warning: #ffb95c; --on-warning: #3d2400; --warning-container: #5a3800; --on-warning-container: #ffe7bf;
+  --viz-1: oklch(.72 .13 255); --viz-2: oklch(.78 .11 192); --viz-3: oklch(.78 .14 150);
+  --viz-4: oklch(.84 .13 90);  --viz-5: oklch(.76 .14 48);  --viz-6: oklch(.74 .15 15);
+  --diff-add: #4fd69b; --diff-del: #ff6b6b;
+}
+
+/* ---------- Scales ---------- */
+:root {
+  --font: 'Poppins', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* space, 4px grid */
+  --sp-0: 0; --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+  /* corners are finite: a pill is 28px and is exact up to 56px tall */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-2xl: 24px; --r-3xl: 28px; --r-4xl: 32px; --r-5xl: 44px; --r-pill: 28px;
+  --r-inner: 6px; --gap-connected: 2px;
+  /* controls */
+  --ctl: 40px; --ctl-sm: 32px; --ctl-lg: 52px; --touch: 44px; --icon: 20px; --icon-s: 16px; --icon-l: 24px;
+  --row-h: 56px; --gutter: 16px; --topbar-h: 64px;
+  /* motion: --spring tokens are overridden with real spring curves in shapes.css */
+  --emph: cubic-bezier(.05,.7,.1,1); --std: cubic-bezier(.2,0,0,1); --ease-io: cubic-bezier(.65,0,.35,1);
+  --spring-fast: cubic-bezier(.3,1.3,.5,1); --spring: cubic-bezier(.3,1.5,.5,1); --spring-soft: cubic-bezier(.25,1.2,.4,1);
+  --t-fast: .2s; --t-spring-fast: .35s; --t-spring: .55s; --t-spring-soft: .8s;
+  /* state layers */
+  --state-hover: 8%; --state-press: 12%;
+  /* column widths */
+  --col-form: 640px; --col-detail: 760px; --col-dir: 1040px; --col-shell: 1280px;
+}
+@media (min-width: 768px) { :root { --gutter: 24px; } }
+[data-density="compact"] { --ctl: 36px; --ctl-sm: 28px; --ctl-lg: 48px; --row-h: 48px; --topbar-h: 56px; }
+
+/* ---------- Type scale: size / line height, Poppins ---------- */
+.t-display-l { font: 600 57px/64px var(--font); letter-spacing: -.02em; }
+.t-display-m { font: 600 45px/52px var(--font); letter-spacing: -.02em; }
+.t-display-s { font: 600 36px/44px var(--font); letter-spacing: -.02em; }
+.t-headline-l { font: 600 32px/40px var(--font); letter-spacing: -.02em; }
+.t-headline-m { font: 600 28px/36px var(--font); letter-spacing: -.015em; }
+.t-headline-s { font: 500 24px/32px var(--font); letter-spacing: -.01em; }
+.t-title-l { font: 600 22px/28px var(--font); }
+.t-title-m { font: 500 16px/24px var(--font); letter-spacing: .1px; }
+.t-title-s { font: 500 14px/20px var(--font); letter-spacing: .1px; }
+.t-body-l { font: 400 16px/24px var(--font); letter-spacing: .3px; }
+.t-body-m { font: 400 14px/20px var(--font); letter-spacing: .2px; }
+.t-body-s { font: 400 12px/16px var(--font); letter-spacing: .3px; }
+.t-label-l { font: 500 14px/20px var(--font); letter-spacing: .1px; }
+.t-label-m { font: 500 12px/16px var(--font); letter-spacing: .4px; }
+.t-label-s { font: 500 11px/16px var(--font); letter-spacing: .4px; }
+.t-code { font: 400 13px/20px var(--mono); }
+.t-num { font-variant-numeric: tabular-nums; }
+.c-muted { color: var(--on-surface-variant); } .c-primary { color: var(--primary); } .c-error { color: var(--error); }

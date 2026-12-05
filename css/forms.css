@@ -1,0 +1,49 @@
+/* Forms: fields, selects, search, composer. Fields are white with ONE 1.5px stroke.
+   Hover, focus and invalid change only the stroke colour. No floating-label animation. */
+
+.label { display: block; padding: 0 var(--sp-1) 6px; font: 600 13px/18px var(--font); color: var(--on-surface-variant); }
+.label .opt-mark { font-weight: 400; margin-left: 4px; }
+.field { display: flex; flex-direction: column; }
+.input, .select, .textarea { width: 100%; min-height: var(--ctl-lg); padding: 0 var(--sp-4); border-radius: var(--r-xl); background: var(--field); color: var(--on-surface); border: 1.5px solid var(--field-line); outline: none; font: 500 15px/24px var(--font); letter-spacing: .1px; transition: border-color .2s; }
+.input::placeholder, .textarea::placeholder { color: var(--on-surface-variant); opacity: .8; font-weight: 400; }
+@media (hover: hover) { .input:hover, .select:hover, .textarea:hover { border-color: var(--outline); } }
+.input:focus, .select:focus, .textarea:focus, .input:focus-visible, .select:focus-visible, .textarea:focus-visible { border-color: var(--primary); outline: none; }
+.input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--error); }
+.input:disabled, .select:disabled, .textarea:disabled { opacity: .5; }
+.textarea { padding: var(--sp-3) var(--sp-4); resize: vertical; min-height: 96px; }
+.select { appearance: none; padding-right: 44px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23838383' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.error-text { padding: 6px var(--sp-1) 0; font: 400 13px/18px var(--font); color: var(--error); }
+.help { padding: 6px var(--sp-1) 0; font: 400 12px/16px var(--font); color: var(--on-surface-variant); }
+.input.sm { min-height: var(--ctl); border-radius: var(--r-lg); font-size: 14px; }
+
+/* Adorned field: leading icon, trailing action */
+.adorn { position: relative; display: flex; align-items: center; }
+.adorn > .input { padding-left: 44px; } .adorn > .ic { position: absolute; left: 14px; color: var(--on-surface-variant); pointer-events: none; }
+.adorn > .ibtn { position: absolute; right: 6px; }
+.adorn > .ibtn ~ .input, .adorn:has(> .ibtn) > .input { padding-right: 52px; }
+
+/* Search bar: pill, tonal, no stroke */
+.search { display: flex; align-items: center; gap: var(--sp-3); height: 48px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--sc-high); color: var(--on-surface-variant); transition: border-radius var(--t-spring) var(--spring), background-color .2s; }
+.search:focus-within { background: var(--sc-highest); border-radius: var(--r-xl); } .search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--on-surface); font: 400 15px/24px var(--font); } .search input::placeholder { color: var(--on-surface-variant); }
+
+/* Name field with trailing go button (new project pattern) */
+.cmd-field { display: flex; align-items: center; gap: var(--sp-2); height: 56px; padding: 0 7px 0 20px; border-radius: var(--r-pill); background: var(--sc-high); }
+.cmd-field input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font: 400 16px/24px var(--font); color: var(--on-surface); }
+.cmd-field .go { width: 42px; height: 42px; border-radius: 50%; background: var(--inverse-surface); color: var(--inverse-on-surface); display: grid; place-items: center; transition: transform .4s var(--spring), opacity .2s; } .cmd-field .go:active { transform: scale(.9); } .cmd-field .go:disabled { opacity: .25; }
+
+/* OTP */
+.otp { display: flex; gap: var(--sp-2); } .otp input { width: 48px; height: 56px; text-align: center; border-radius: var(--r-lg); background: var(--field); border: 1.5px solid var(--field-line); font: 600 20px/1 var(--font); outline: none; transition: border-color .2s; } .otp input:focus { border-color: var(--primary); }
+
+/* Composer: one outlined container, field, tools, round send. Mirrors Oro and NEB. */
+.composer { border-radius: var(--r-2xl); background: var(--sc-low); border: 1px solid var(--outline-variant); padding: var(--sp-3); transition: border-color .2s; }
+.composer:focus-within { border-color: var(--outline); }
+.composer textarea { width: 100%; border: 0; outline: 0; background: transparent; resize: none; font: 400 14px/20px var(--font); padding: var(--sp-1) var(--sp-2); max-height: 120px; field-sizing: content; min-height: 28px; }
+.composer .tools { display: flex; align-items: center; gap: var(--sp-1); margin-top: var(--sp-2); }
+.pill-sel { height: var(--ctl-sm); display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: var(--r-pill); background: var(--sc-high); font: 500 12px/1 var(--font); white-space: nowrap; color: var(--on-surface); }
+.send { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); flex: none; transition: transform .4s var(--spring), background-color .2s, border-radius var(--t-spring) var(--spring); } .send:active { transform: scale(.9); border-radius: var(--r-lg); }
+.send:disabled { background: var(--sc-high); color: var(--on-surface-variant); }
+
+/* Form layout */
+.form { display: flex; flex-direction: column; gap: var(--sp-4); } .form .actions { display: flex; gap: var(--sp-3); justify-content: flex-end; padding-top: var(--sp-2); }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4); }
+.setting { display: flex; align-items: center; gap: var(--sp-4); min-height: var(--row-h); padding: var(--sp-2) 0; } .setting .t { font: 500 14px/20px var(--font); } .setting .d { font: 400 12px/16px var(--font); color: var(--on-surface-variant); }
